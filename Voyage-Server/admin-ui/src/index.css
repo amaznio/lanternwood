@@ -1,0 +1,8 @@
+/*
+ * The theme is two files in ./theme, the same two the website uses (Voyage-Web/src/theme), both exported by the
+ * design system. To change the look, replace them with a new export (see theme/README.md); nothing else here holds a
+ * colour, a size or a font.
+ */
+@import "./theme/tokens.css";
+@import "./theme/globals.css";
+@import "shadcn/tailwind.css";

@@ -1,0 +1,4 @@
+# Goods Classic sells that its data lists off sale at no price: <SN> <price in NX>
+# 5222200 Signature Style Collection (Nexon's page: 7,900 NX, 79,000 NX for 10)
+92000146 7900
+92000147 79000

@@ -1,0 +1,251 @@
+# Mystery Fashion Crate prizes, one line each: <crate item id> <equip item id> <percent> <name>
+# The percents of one crate add up to 100. Read when the server starts; a crate with no lines here uses the fallback list.
+# Source: the crate pages on NiaMeowDB, saved by the owner (rates as listed there).
+
+# Founder's Mystery Fashion Crate (5222001): 50 items
+5222001 1007077 1 Angel Halo
+5222001 1702004 1 Angel Wand
+5222001 1107011 1 Baby Angel Wings
+5222001 1027004 1 Black Sunglasses
+5222001 1007136 1 Bunny Earmuffs
+5222001 1007142 1 Bunny Ears
+5222001 1702022 1 Cherub's Bow
+5222001 1017022 1 Dollish Pink
+5222001 1107015 1 Orange Mushroom Balloon
+5222001 1702010 1 Orange Toy Hammer
+5222001 1037003 1 Slime Earrings
+5222001 1077029 1 Slime Slippers
+5222001 1047025 1 Slime T-Shirt
+5222001 1057020 1 Toga
+5222001 1112222 1 White Label Ring
+5222001 1702012 1 Yellow Spatula
+5222001 1007046 2 Blue Cap
+5222001 1007139 2 Sailor Hat
+5222001 1057091 2 Sailor Outfit
+5222001 1057093 2 White Ribboned Sailor Dress
+5222001 1047027 2.5 Beetle Long Sleeve
+5222001 1007116 2.5 Beret
+5222001 1077056 2.5 Black Enamel Shoes
+5222001 1007061 2.5 Blue Bucket Hat
+5222001 1087020 2.5 Blue Watch
+5222001 1067076 2.5 Butterfly Skirt
+5222001 1007003 2.5 Cat Hat
+5222001 1057049 2.5 Cat Suit
+5222001 1077017 2.5 Gold Kitty Slippers
+5222001 1067015 2.5 Jean Shorts
+5222001 1112215 2.5 Kitty Chat Ring
+5222001 1067001 2.5 Lined Hip-Hop Pants
+5222001 1007091 2.5 Meshcap
+5222001 1047043 2.5 Orange Baseball Jacket
+5222001 1047090 2.5 Orange Hooded Shirt
+5222001 1047035 2.5 Pink Allstar
+5222001 1057097 2.5 Purple Dorothy Dress
+5222001 1047082 2.5 Rainbow Knit
+5222001 1047072 2.5 Red Sailor Shirt
+5222001 1067056 2.5 Red Sailor Skirt
+5222001 1047076 2.5 Red Trainer Jacket
+5222001 1067060 2.5 Red Trainer Pants
+5222001 1007134 2.5 Reggae Hat
+5222001 1067009 2.5 Ripped Jeans
+5222001 1047093 2.5 Tourist T
+5222001 1047037 2.5 White Hooded Vest
+5222001 1067027 2.5 White Jeans
+5222001 1077057 2.5 Yellow Rainbow Sneaks
+5222001 1007096 3 Patissier Hat
+5222001 1057022 3 Patissier Uniform
+
+# Halloween Mystery Fashion Crate (5222002): 50 items
+5222002 1017000 1 Battle Scar
+5222002 1702326 1 Cat Soul
+5222002 1107065 1 Count Dracula Cape
+5222002 1007367 1 Demon Goblin
+5222002 1107012 1 Devil Wings
+5222002 1702325 1 Evil Skull
+5222002 1107006 1 Gargoyle Wings
+5222002 1027019 1 Skull Patch
+5222002 1702036 1 Witch's Broomstick
+5222002 1087006 2 Black Bandage
+5222002 1057040 2 Black Coat of Death
+5222002 1057003 2 Blue Chinese Undead Costume
+5222002 1007013 2 Blue Chinese Undead Hat
+5222002 1087005 2 Brown Bandage
+5222002 1107052 2 Coffin of Gloom
+5222002 1007706 2 Dark Devil Hat
+5222002 1007525 2 Devil Horns
+5222002 1007287 2 Devilish Horns
+5222002 1057058 2 Ghost Suit
+5222002 1702096 2 Glowing Pumpkin Basket
+5222002 1007104 2 Hat of Death
+5222002 1007489 2 Iljimae Mask
+5222002 1017074 2 Maple-Stein Face
+5222002 1007368 2 Maple-Stein Head
+5222002 1007135 2 Mummy Hat
+5222002 1017021 2 Mummy Mask
+5222002 1057100 2 Mummy Suit
+5222002 1067020 2 Prisoner Pants
+5222002 1047023 2 Prisoner Top
+5222002 1007465 2 Pumpkin Hat
+5222002 1007362 2 Pumpkin Headgear
+5222002 1057346 2 Pumpkin Suit
+5222002 1077099 2 Ragged Gomushin
+5222002 1087036 2 Skull Gloves
+5222002 1047058 2 Skull T-Shirt
+5222002 1057354 2 Stealth Suit
+5222002 1007033 2 Tiger Mask
+5222002 1087018 2 White Bandage
+5222002 1057053 2 Witch Clothes
+5222002 1007115 2 Witch Hat
+5222002 1057024 2.5 Grey Skull Overall
+5222002 1057025 2.5 Red Skull Overall
+5222002 1077014 3 Black Leather Boots
+5222002 1077034 3 Black Shoes of Death
+5222002 1067166 3 Bone Buckled Slacks
+5222002 1057052 3 Dark Enamel Suit
+5222002 1057036 3 Dark Suit
+5222002 1057037 3 Ghost Costume
+5222002 1007102 3 Scream Mask
+5222002 1007374 3 Skull Beanie
+
+# Black Friday Mystery Fashion Crate (5222003): 50 items
+5222003 1702242 1 Alien Mug
+5222003 1702024 1 Blazing Sword
+5222003 1107025 1 Chained Princess Chain
+5222003 1057124 1 Chained Princess Coat
+5222003 1107024 1 Dark Musician Scarf
+5222003 1112144 1 Frog Label Ring
+5222003 1702130 1 Slime Stick
+5222003 1702225 1 Strawberry Basket
+5222003 1027095 1.5 Aviator Shades
+5222003 1017054 1.5 Blush
+5222003 1027050 1.5 Butterfly Ball Mask
+5222003 1702052 1.5 Elizabeth Fan
+5222003 1112259 1.5 Frog Word Bubble Ring
+5222003 1007514 1.5 Maid Headband
+5222003 1047213 2 80's Knit Pullover
+5222003 1107023 2 Cat Lolita Cape
+5222003 1027081 2 Chained Princess Face Accessory
+5222003 1007190 2 Chained Princess Ribbon
+5222003 1077153 2 Chained Princess Shoes
+5222003 1057105 2 Dark Musician Coat
+5222003 1007157 2 Dark Musician Headphones
+5222003 1077152 2 Dark Musician Shoes
+5222003 1057218 2 Elizabeth Dress
+5222003 1087028 2 Elizabeth Gloves
+5222003 1007208 2 Elizabeth Hat
+5222003 1057291 2 Hip Hop Sweats
+5222003 1057229 2 Little Red Riding Dress
+5222003 1087038 2 Love Gloves
+5222003 1057209 2 Maid Dress
+5222003 1007325 2 Mushroom Hair Pin
+5222003 1007431 2 Pierced Apple
+5222003 1057101 2 Pink Pop Suit
+5222003 1007212 2 Red Hood Bandana
+5222003 1007324 2 Slime Hair Pin
+5222003 1027002 2 Yellow Shades
+5222003 1087069 2.5 Cat Lolita Gloves
+5222003 1077223 2.5 Cat Lolita Shoes
+5222003 1007223 2.5 Fluffy Cat Hood
+5222003 1057253 2.5 Fluffy Cat Outfit
+5222003 1107022 2.5 Lucia Cape
+5222003 1007641 2.5 Lucia Hat
+5222003 1057431 2.5 Lucia Outfit
+5222003 1077082 2.5 Maid Shoes
+5222003 1047165 3 Black Skull Hooded Vest
+5222003 1067195 3 Funky Xylophone Leggings
+5222003 1067137 3 Low-Rise Ripped Jeans
+5222003 1077092 3 Lucia Shoes
+5222003 1067197 3 Rabbit Bottom
+5222003 1047272 3 Rabbit Top
+5222003 1077090 3 Red Ribbon Shoes
+
+# Mystery Fashion Crate (5222000): 50 items
+5222000 1017092 1 Apple Bubble Gum
+5222000 1007328 1 Black Snowboard Helmet
+5222000 1017056 1 Eye Scar
+5222000 1007045 1 Khaki Goggled Beanie
+5222000 1007355 1 Paper Boat Hat
+5222000 1702260 1 Pink Angel Syringe
+5222000 1107030 1 Pink Ribbon
+5222000 1107043 1.5 Newspaper Cape
+5222000 1007337 2 Angora Hat
+5222000 1047118 2 Angora Mustang
+5222000 1057277 2 Big Kimono
+5222000 1047255 2 Black Rider Jacket
+5222000 1057295 2 Black Snowboard Overall
+5222000 1047217 2 Bohemian Hooded Jacket
+5222000 1067023 2 Cargo Pants
+5222000 1057348 2 Coastal Winter Wear
+5222000 1702089 2 Frog Claw
+5222000 1077086 2 Gothic Boots
+5222000 1007206 2 Gothic Headband
+5222000 1007205 2 Gothic Mini Hat
+5222000 1057200 2 Gothic Overall
+5222000 1057392 2 Japanesque Dress
+5222000 1077061 2 Kimono Shoes
+5222000 1057192 2 Navy Blue Au Luxe
+5222000 1047186 2 Orange Pea Coat
+5222000 1087075 2 Ramling Fur Glove
+5222000 1007718 2 Ramling Hair Pin
+5222000 1057435 2 Ramling PJs
+5222000 1077234 2 Ramling Slippers
+5222000 1057335 2 Sky Blue Padded Coat
+5222000 1077114 2 Snowboard Boots
+5222000 1087043 2 Snowflake Gloves
+5222000 1067119 2 White Faded Jeans
+5222000 1067010 2 Yellow Snowboard Pants
+5222000 1047011 2 Yellow Snowboard Top
+5222000 1007627 2.5 Bat Costume Hood
+5222000 1047271 2.5 Bat Costume Sweater
+5222000 1077151 2.5 Black High Tops
+5222000 1047136 2.5 Blue Down Parka
+5222000 1067164 2.5 Dark Purple Jeans
+5222000 1067100 2.5 Denim Skirt & Striped Sox
+5222000 1067026 2.5 Hip Hop Jeans
+5222000 1057228 2.5 Pink Angel Uniform
+5222000 1007211 2.5 Pink Angel Wing Cap
+5222000 1077089 2.5 Pink Angel Wing Shoes
+5222000 1047138 2.5 Pink Wool Jacket
+5222000 1047145 2.5 Red Turtleneck Sweater
+5222000 1067043 2.5 Red Wild Pants
+5222000 1067055 2.5 Rolled-Up Jeans
+5222000 1047236 2.5 Vintage Hoodie Jacket
+
+# Aurora Mystery Fashion Crate (5222100): 26 items
+5222100 1702048 1.5 Soft Chocolate Fondue Scepter
+5222100 1007144 1.5 White Choco Bunny
+5222100 1027037 2 Blank Eye Patch
+5222100 1017024 2 Choco Candy Cookie
+5222100 1702047 2 Detective Glass
+5222100 1017023 2 Heartbreaker Lips
+5222100 1702046 2 Starlight Heart Scepter
+5222100 1077060 2.5 Cacao Bear Shoes
+5222100 1087021 2.5 Chocolate Ribbon
+5222100 1057092 2.5 Splash Choco Boy
+5222100 1057098 2.5 Splash Choco Girl
+5222100 1047098 4.5 Loose Fit Sweater
+5222100 1067080 4.5 Stocking Shorts
+5222100 1007145 5 Black Cat Beanie
+5222100 1007143 5 Heart Sunglasses
+5222100 1067081 5 Hearts Tights
+5222100 1007147 5 Orange Cat Beanie
+5222100 1047099 5 Pink Bunny Sweater
+5222100 1077059 5 Pink Elephant Slippers
+5222100 1047100 5 Red Check Rider
+5222100 1007146 5 Sky Blue Cat Beanie
+5222100 1067082 5 Violet Dot Jeans
+5222100 1112231 5.75 Chocolate Chat Ring
+5222100 1112113 5.75 Chocolate Label Ring
+5222100 1112223 5.75 Ink-and-Wash Painting Name Tag Ring
+5222100 1112227 5.75 Ink-and-Wash Thought Bubble Ring
+
+# 5222200 Signature Style Collection: one of ten Outfit Set Coupons (cash items). MeowDB has no rates; equal shares assumed.
+5222200 5680002 10 Frieren Outfit Set Coupon
+5222200 5680003 10 Frieren Outfit Set (Ringlets) Coupon
+5222200 5680004 10 Frieren Outfit Set (Sleep) Coupon
+5222200 5680005 10 Fern Outfit Set Coupon
+5222200 5680006 10 Stark Outfit Set Coupon
+5222200 5680007 10 Himmel Outfit Set Coupon
+5222200 5680008 10 Übel Outfit Set Coupon
+5222200 5680009 10 Aura Outfit Set Coupon
+5222200 5680010 10 Linie Outfit Set Coupon
+5222200 5680011 10 Lügner Outfit Set Coupon

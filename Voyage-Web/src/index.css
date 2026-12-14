@@ -1,0 +1,11 @@
+/*
+ * The theme is two files in ./theme, both exported by the Mushroom Classic design system. To change the look, replace
+ * them with a new export (see theme/README.md); nothing else in the app holds a colour, a size or a font.
+ */
+@import "./theme/tokens.css";
+@import "./theme/globals.css";
+@import "shadcn/tailwind.css";
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

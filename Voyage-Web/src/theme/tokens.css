@@ -1,0 +1,193 @@
+/* Lanternwood - Graphite Lime — generated from tokens.json */
+:root, [data-theme="light"] {
+  --cloth: #23262b;
+  --cloth-deep: #181a1e;
+  --cloth-line: #50565f;
+  --on-cloth: #eef0f2;
+  --on-cloth-soft: #b4bac2;
+  --paper: #dcdfe3;
+  --paper-pale: #eceef0;
+  --paper-raised: #f6f7f8;
+  --paper-white: #ffffff;
+  --paper-edge: #7f8690;
+  --cloth-edge: #7a818b;
+  --paper-deep: #c7cbd1;
+  --paper-line: #8b929c;
+  --ink: #16181c;
+  --ink-soft: #4a5059;
+  --play: #b6f23a;
+  --bad: #a3162a;
+  --good: #1d6a3c;
+  --gain: #0e7490;
+  --stamp: #2a55c9;
+  --bad-soft: #ff9aa6;
+  --good-soft: #8fdcaa;
+  --gain-soft: #8fd8ee;
+  --amber: #8f4a05;
+  --background: var(--paper-pale);
+  --foreground: var(--ink);
+  --card: var(--paper-raised);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper-pale);
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--paper-deep);
+  --accent-foreground: var(--ink);
+  --destructive: var(--bad);
+  --destructive-foreground: var(--paper-pale);
+  --success: var(--good);
+  --success-foreground: var(--paper-pale);
+  --warning: var(--amber);
+  --warning-foreground: var(--paper-pale);
+  --info: var(--gain);
+  --info-foreground: var(--paper-pale);
+  --border: var(--paper-deep);
+  --field: var(--paper-white);
+  --input: var(--paper-edge);
+  --ring: var(--stamp);
+  --ring-on-cloth: var(--play);
+  --inset: var(--cloth);
+  --inset-foreground: var(--on-cloth);
+  --log-info: var(--on-cloth);
+  --log-time: var(--on-cloth-soft);
+  --log-warn: #ffb27a;
+  --log-error: #ff9aa6;
+  --row-selected: var(--paper-deep);
+  --placeholder: #c9cccb;
+  --placeholder-border: #9ea3a2;
+  --chart-1: var(--gain);
+  --chart-2: var(--good);
+  --chart-3: var(--stamp);
+  --chart-4: var(--play);
+  --chart-5: var(--bad);
+  --sidebar: var(--cloth);
+  --sidebar-foreground: var(--on-cloth);
+  --sidebar-primary: var(--play);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--cloth-line);
+  --sidebar-accent-foreground: var(--on-cloth);
+  --sidebar-border: var(--cloth-line);
+  --sidebar-ring: var(--play);
+  --shadow-card: 0 1px 2px rgba(22,24,28,0.08), 0 12px 32px -12px rgba(22,24,28,0.35);
+}
+[data-theme="dark"] {
+  --cloth: #23262b;
+  --cloth-deep: #181a1e;
+  --cloth-line: #50565f;
+  --on-cloth: #eef0f2;
+  --on-cloth-soft: #b4bac2;
+  --paper: #dcdfe3;
+  --paper-pale: #eceef0;
+  --paper-raised: #f6f7f8;
+  --paper-white: #ffffff;
+  --paper-edge: #7f8690;
+  --cloth-edge: #7a818b;
+  --paper-deep: #c7cbd1;
+  --paper-line: #8b929c;
+  --ink: #16181c;
+  --ink-soft: #4a5059;
+  --play: #b6f23a;
+  --bad: #a3162a;
+  --good: #1d6a3c;
+  --gain: #0e7490;
+  --stamp: #9db4ff;
+  --bad-soft: #ff9aa6;
+  --good-soft: #8fdcaa;
+  --gain-soft: #8fd8ee;
+  --amber: #ffb27a;
+  --background: var(--cloth);
+  --foreground: var(--on-cloth);
+  --card: var(--cloth-deep);
+  --card-foreground: var(--on-cloth);
+  --popover: var(--cloth-deep);
+  --popover-foreground: var(--on-cloth);
+  --primary: var(--play);
+  --primary-foreground: var(--ink);
+  --secondary: var(--cloth-line);
+  --secondary-foreground: var(--on-cloth);
+  --muted: var(--cloth-deep);
+  --muted-foreground: var(--on-cloth-soft);
+  --accent: var(--cloth-line);
+  --accent-foreground: var(--on-cloth);
+  --destructive: var(--bad-soft);
+  --destructive-foreground: var(--ink);
+  --success: var(--good-soft);
+  --success-foreground: var(--ink);
+  --warning: var(--amber);
+  --warning-foreground: var(--ink);
+  --info: var(--gain-soft);
+  --info-foreground: var(--ink);
+  --border: var(--cloth-line);
+  --field: var(--cloth);
+  --input: var(--cloth-edge);
+  --ring: var(--play);
+  --ring-on-cloth: var(--play);
+  --inset: var(--cloth);
+  --inset-foreground: var(--on-cloth);
+  --log-info: var(--on-cloth);
+  --log-time: var(--on-cloth-soft);
+  --log-warn: #ffb27a;
+  --log-error: #ff9aa6;
+  --row-selected: var(--cloth-line);
+  --placeholder: #c9cccb;
+  --placeholder-border: #9ea3a2;
+  --chart-1: var(--gain-soft);
+  --chart-2: var(--good-soft);
+  --chart-3: var(--stamp);
+  --chart-4: var(--play);
+  --chart-5: var(--bad-soft);
+  --sidebar: var(--cloth-deep);
+  --sidebar-foreground: var(--on-cloth);
+  --sidebar-primary: var(--play);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--cloth-line);
+  --sidebar-accent-foreground: var(--on-cloth);
+  --sidebar-border: var(--cloth-line);
+  --sidebar-ring: var(--play);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --radius-tag: 6px;
+  --radius-control: 8px;
+  --radius-card: 16px;
+  --radius-round: 50%;
+  --control-min: 44px;
+  --cell-padding: 12px;
+  --sidebar-width: 240px;
+  --content-max: 1100px;
+  --content-max-wide: 1200px;
+  --font-sans: Archivo, "Segoe UI", sans-serif;
+  --font-mono: "B612 Mono", Consolas, monospace;
+}
+.display { font-family: var(--font-sans); font-size: 60px; line-height: 1.03; font-weight: 800; }
+.h1 { font-family: var(--font-sans); font-size: 40px; line-height: 1.08; font-weight: 800; }
+.h2 { font-family: var(--font-sans); font-size: 28px; line-height: 1.15; font-weight: 800; }
+.h3 { font-family: var(--font-sans); font-size: 22px; line-height: 1.2; font-weight: 800; }
+.body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; font-weight: 400; }
+.body-paper { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; font-weight: 600; }
+.ui { font-family: var(--font-sans); font-size: 16px; line-height: 1.4; font-weight: 600; }
+.field { font-family: var(--font-sans); font-size: 19px; line-height: 1.3; font-weight: 600; }
+.field-dense { font-family: var(--font-sans); font-size: 16px; line-height: 1.3; font-weight: 600; }
+.button { font-family: var(--font-sans); font-size: 15px; line-height: 1.2; font-weight: 600; }
+.button-lg { font-family: var(--font-sans); font-size: 19px; line-height: 1.2; font-weight: 700; }
+.tab { font-family: var(--font-sans); font-size: 15px; line-height: 1.2; font-weight: 600; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 1.2; font-weight: 600; letter-spacing: 0.09em; }
+.field-label { font-family: var(--font-sans); font-size: 15px; line-height: 1.2; font-weight: 700; }
+.caption { font-family: var(--font-sans); font-size: 14px; line-height: 1.4; font-weight: 400; }
+.mrz { font-family: var(--font-mono); font-size: 17px; line-height: 1.2; font-weight: 400; }
+.log { font-family: var(--font-mono); font-size: 13px; line-height: 1.65; font-weight: 400; }

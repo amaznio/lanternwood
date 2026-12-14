@@ -1,0 +1,33 @@
+# --- Generated / runtime ---
+assets/
+# made from the assets by server.js (character sheets)
+/cache/
+test/
+notes/
+public/Voyage.js
+# local settings: server.js makes conf/client.conf from the tracked conf/client.conf.dist
+conf/*.conf
+**/node_modules/
+**/*.pid
+**/*.log
+**/*.tmp
+**/*.swp
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- Python (extractor scripts) ---
+__pycache__/
+*.pyc
+
+# --- Logs from runs ---
+*.log
+nohup.out
+*.bak-loading
+*.bak-heartbeat
+# This machine's settings for docker compose (where the assets are)
+.env
+public/Avatar.js
