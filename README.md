@@ -20,14 +20,16 @@ game server's ports are never published.
 | `Voyage-Web/` | The homepage (React/Vite). Its build is served by the client at `/` | Built into the client |
 | `Voyage-Editor/` | Map, item, NPC and quest editor | No: run it locally |
 | `Voyage-Wz-Extractor/` | Turns your own game files into the assets folder | No: run it locally |
-| `deploy/` | `setup.sh` and the `Caddyfile` for HTTPS | |
+| `deploy/` | `setup.sh`, `sync-assets.sh` and the `Caddyfile` for HTTPS | |
 
 Each folder keeps its own README with the details.
 
 ## Assets
 
 The game data is not in this repo (about 3 GB). Make it with the extractor from your own game files, and put it in
-`./voyage-assets` (or set `VOYAGE_ASSETS` in `.env`). The server, the client and the editor all read the same folder.
+`./voyage-assets-classic` (or set `VOYAGE_ASSETS` in `.env`). The server, the client and the editor all read the same folder.
+It is not in git (about 1.3 million small files, and they come from your game files): send it to the VPS with
+`./deploy/sync-assets.sh push` (set `SYNC_HOST` in `.env` first; add `--dry-run` to preview). `pull` fetches it back.
 
 ## Deploy on a VPS
 
@@ -38,7 +40,7 @@ the machine.
 git clone <this repo> lanternwood && cd lanternwood
 ./deploy/setup.sh                 # makes .env and conf/client/client.conf, builds the homepage
 nano .env                         # set VOYAGE_ADMIN_PASSWORD, and DOMAIN for HTTPS
-# copy the assets folder to ./voyage-assets (rsync -avz --progress ...)
+./deploy/sync-assets.sh push        # from your PC: sends the assets to the VPS (SYNC_HOST in .env)
 docker compose --profile https up -d --build
 docker compose logs -f
 ```

@@ -33,5 +33,5 @@ else
 fi
 
 assets=$(grep -E '^VOYAGE_ASSETS=' .env | cut -d= -f2-)
-[ -d "${assets:-./voyage-assets}" ] || echo "Note: the assets folder (${assets:-./voyage-assets}) does not exist yet: put the extractor's output there."
+[ -d "${assets:-./voyage-assets-classic}" ] || echo "Note: the assets folder (${assets:-./voyage-assets-classic}) does not exist yet: put the extractor's output there."
 echo "Done. Next: docker compose up -d --build"

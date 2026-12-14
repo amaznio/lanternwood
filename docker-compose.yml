@@ -22,7 +22,7 @@ services:
       - ./Voyage-Server/config.yaml:/opt/server/config.yaml
       - ./Voyage-Server/scripts:/opt/server/scripts
       # The game data the extractor made.
-      - ${VOYAGE_ASSETS:-./voyage-assets}:/opt/server/assets:ro
+      - ${VOYAGE_ASSETS:-./voyage-assets-classic}:/opt/server/assets:ro
       # The database's files.
       - ./data/db:/var/lib/mysql
     environment:
@@ -46,7 +46,7 @@ services:
       # For Caddy, or a reverse proxy of your own, on this machine.
       - "127.0.0.1:3000:3000"
     volumes:
-      - ${VOYAGE_ASSETS:-./voyage-assets}:/voyage-assets:ro
+      - ${VOYAGE_ASSETS:-./voyage-assets-classic}:/voyage-assets:ro
       # client.conf, made by deploy/setup.sh with Relay.Servers pointing at voyage-server.
       - ./conf/client:/conf
       # The homepage, built by deploy/setup.sh: the client's Server.SiteDir ("../Voyage-Web/dist" from /app).
@@ -65,7 +65,7 @@ services:
       - "80:80"
       - "443:443"
     environment:
-      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+      DOMAIN: ${DOMAIN:-localhost}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
