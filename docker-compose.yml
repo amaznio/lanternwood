@@ -1,0 +1,76 @@
+# Lanternwood on one machine (a VPS, or your own PC): the game server with its database, the web client, and
+# optionally Caddy for HTTPS. Run ./deploy/setup.sh once first, then:
+#
+#   docker compose up -d --build                 # server + client, the client on 127.0.0.1:3000
+#   docker compose --profile https up -d --build # the same, plus Caddy serving https://$DOMAIN
+#
+# Only the web client (and Caddy) face the outside. The game server's ports stay on the internal network: the
+# client's relay reaches them as "voyage-server".
+services:
+  voyage-server:
+    build: ./Voyage-Server
+    image: lanternwood-server
+    container_name: lanternwood-server
+    init: true
+    restart: on-failure
+    stop_grace_period: 90s
+    ports:
+      # The admin page, on this machine only: reach it with an SSH tunnel (ssh -L 8585:localhost:8585 user@host).
+      - "127.0.0.1:8585:8585"
+    volumes:
+      # Settings and scripts are read when the server starts: a change takes a restart, not a rebuild.
+      - ./Voyage-Server/config.yaml:/opt/server/config.yaml
+      - ./Voyage-Server/scripts:/opt/server/scripts
+      # The game data the extractor made.
+      - ${VOYAGE_ASSETS:-./voyage-assets}:/opt/server/assets:ro
+      # The database's files.
+      - ./data/db:/var/lib/mysql
+    environment:
+      ASSETS_PATH: /opt/server/assets
+      DB_HOST: 127.0.0.1
+      ADMIN_PORT: "8585"
+      ADMIN_PASSWORD: ${VOYAGE_ADMIN_PASSWORD:?set VOYAGE_ADMIN_PASSWORD in .env}
+      BOT_API_KEY: ${VOYAGE_BOT_API_KEY:-}
+      MYSQL_DATABASE: voyage
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+
+  voyage-client:
+    build: ./Voyage-Client
+    image: lanternwood-client
+    container_name: lanternwood-client
+    restart: unless-stopped
+    user: "1000:1000"
+    depends_on:
+      - voyage-server
+    ports:
+      # For Caddy, or a reverse proxy of your own, on this machine.
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ${VOYAGE_ASSETS:-./voyage-assets}:/voyage-assets:ro
+      # client.conf, made by deploy/setup.sh with Relay.Servers pointing at voyage-server.
+      - ./conf/client:/conf
+      # The homepage, built by deploy/setup.sh: the client's Server.SiteDir ("../Voyage-Web/dist" from /app).
+      - ./Voyage-Web/dist:/Voyage-Web/dist:ro
+      # What the client makes from the assets (sheets). Safe to delete.
+      - ./data/client-cache:/app/cache
+
+  caddy:
+    image: caddy:2
+    container_name: lanternwood-caddy
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on:
+      - voyage-client
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  caddy-data:
+  caddy-config:

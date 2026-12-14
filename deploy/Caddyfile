@@ -1,0 +1,6 @@
+# HTTPS for the web client. DOMAIN comes from .env; its A record must point at this machine, and ports 80 and 443
+# must be open. Caddy gets and renews the certificate by itself, and proxies the WebSocket relay (/ws) too.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy voyage-client:3000
+}

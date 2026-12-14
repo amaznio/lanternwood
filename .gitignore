@@ -11,6 +11,7 @@ Voyage-Editor/public/Editor.js
 # Local settings and secrets
 .env
 conf/*.conf
+/conf/
 *.pem
 *.key
 

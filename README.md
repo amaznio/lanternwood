@@ -1,0 +1,90 @@
+# Lanternwood
+
+A browser-playable MapleStory v83 private server: the game server, the web client, the homepage, a content editor
+and the extractor that makes the game data. This monorepo started as a clean-slate copy of the Voyage projects;
+it no longer tracks their upstream repositories.
+
+```
+Browser ──HTTPS/WebSocket──▶ Voyage-Client (web + relay) ──TCP 8484, 7575-7577──▶ Voyage-Server ─▶ MySQL
+```
+
+Players only ever reach the client. The relay talks to the game server over the internal Docker network, so the
+game server's ports are never published.
+
+## Layout
+
+| Folder | What it is | Runs in production? |
+|---|---|---|
+| `Voyage-Server/` | Java 21 game server (a Cosmic fork) with its MySQL database and an admin page | Yes |
+| `Voyage-Client/` | Node web client: serves the game, the homepage and the WebSocket relay | Yes |
+| `Voyage-Web/` | The homepage (React/Vite). Its build is served by the client at `/` | Built into the client |
+| `Voyage-Editor/` | Map, item, NPC and quest editor | No: run it locally |
+| `Voyage-Wz-Extractor/` | Turns your own game files into the assets folder | No: run it locally |
+| `deploy/` | `setup.sh` and the `Caddyfile` for HTTPS | |
+
+Each folder keeps its own README with the details.
+
+## Assets
+
+The game data is not in this repo (about 3 GB). Make it with the extractor from your own game files, and put it in
+`./voyage-assets` (or set `VOYAGE_ASSETS` in `.env`). The server, the client and the editor all read the same folder.
+
+## Deploy on a VPS
+
+You need Docker with Compose, about 2 vCPUs and 4 GB of RAM, and (for HTTPS) a domain whose A record points at
+the machine.
+
+```bash
+git clone <this repo> lanternwood && cd lanternwood
+./deploy/setup.sh                 # makes .env and conf/client/client.conf, builds the homepage
+nano .env                         # set VOYAGE_ADMIN_PASSWORD, and DOMAIN for HTTPS
+# copy the assets folder to ./voyage-assets (rsync -avz --progress ...)
+docker compose --profile https up -d --build
+docker compose logs -f
+```
+
+Without a domain, leave out `--profile https`: the client listens on `127.0.0.1:3000` only, so reach it through
+an SSH tunnel (`ssh -L 3000:localhost:3000 user@host`) or put your own proxy in front.
+
+Then open `https://<DOMAIN>/` and log in as **`admin`** with `VOYAGE_ADMIN_PASSWORD`. Anyone else makes an account
+by logging in with a name that has none.
+
+**Firewall:** open 22, 80 and 443 only. Nothing else is published; the admin page (8585) is on `127.0.0.1`, so
+use `ssh -L 8585:localhost:8585 user@host` to reach it.
+
+### Everyday commands
+
+```bash
+docker compose restart voyage-server    # after a change to Voyage-Server/config.yaml or scripts/
+docker compose up -d --build            # after a change to code
+docker compose logs -f voyage-server
+docker compose down                     # stops it; the database stays in ./data/db
+```
+
+### Backups
+
+The database is in `./data/db`. A dump is safer than copying live files:
+
+```bash
+docker exec lanternwood-server mysqldump -uroot voyage | gzip > backup-$(date +%F).sql.gz
+```
+
+Run it from cron and copy the result off the machine.
+
+## Run it on your own PC
+
+The same steps work with Docker Desktop: `./deploy/setup.sh` in Git Bash or WSL, then `docker compose up -d --build`
+and open `http://localhost:3000/`.
+
+## Known gaps
+
+- This compose setup has not been run end to end yet. The first thing to check is that channel changes work: the
+  server sends its address to the client (`HOST` in `Voyage-Server/config.yaml`), and the relay is expected to
+  route that through the internal network.
+- Voyage-Server's database runs inside its container with an empty root password. That is safe only because
+  its port is never published: do not add `3306` to `ports`.
+- The admin page is plain HTTP. Keep it on `127.0.0.1`.
+
+## Licenses
+
+Each project keeps its own `LICENSE` file. Check them before you make this repo public.
