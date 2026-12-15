@@ -14,7 +14,8 @@
 #   SYNC_PATH      where the repo is on the VPS (default: lanternwood, relative to the login folder)
 #   VOYAGE_ASSETS  the assets folder, as a path inside the repo, e.g. ./voyage-assets-classic
 #
-# Safe to stop and run again: rsync carries on where it left off and only sends what changed.
+# Safe to stop and run again: rsync carries on where it left off and only sends what changed. Without rsync it falls
+# back to tar over ssh (sends everything, no resume, no --delete).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -56,16 +57,41 @@ if [ -n "$delete" ] && [ -z "$dry" ]; then
   [ "$answer" = yes ] || { echo "Cancelled."; exit 1; }
 fi
 
+if command -v rsync >/dev/null 2>&1; then
+  use_rsync=1
+else
+  use_rsync=""
+  [ -z "$delete" ] || { echo "--delete needs rsync, which is not installed here." >&2; exit 1; }
+  echo "rsync is not installed: using tar over ssh instead. It sends everything each time and cannot resume;"
+  echo "it prints nothing until a folder is done. (Install rsync, or use WSL, for incremental syncs.)"
+fi
+
 for folder in "${folders[@]}"; do
   [ "$direction" = push ] && [ ! -d "$folder" ] && { echo "Local folder not found: $folder" >&2; exit 1; }
   echo
   echo "==> $direction $folder  ($host:$path/$folder)${dry:+  [dry run]}"
-  if [ "$direction" = push ]; then
-    ssh "$host" "mkdir -p '$path/$folder'"
-    rsync -ah --partial --info=progress2,stats2 $dry $delete "$folder/" "$host:$path/$folder/"
+  if [ -n "$use_rsync" ]; then
+    if [ "$direction" = push ]; then
+      ssh "$host" "mkdir -p '$path/$folder'"
+      rsync -ah --partial --info=progress2,stats2 $dry $delete "$folder/" "$host:$path/$folder/"
+    else
+      mkdir -p "$folder"
+      rsync -ah --partial --info=progress2,stats2 $dry $delete "$host:$path/$folder/" "$folder/"
+    fi
+  elif [ "$direction" = push ]; then
+    if [ -n "$dry" ]; then
+      ssh "$host" true   # at least prove the login works
+      echo "dry run: would send $(find "$folder" -type f | wc -l) files, $(du -sh "$folder" | cut -f1)"
+    else
+      ssh "$host" "mkdir -p '$path'"
+      tar -cf - "$folder" | ssh "$host" "tar -xf - -C '$path'"
+    fi
   else
-    mkdir -p "$folder"
-    rsync -ah --partial --info=progress2,stats2 $dry $delete "$host:$path/$folder/" "$folder/"
+    if [ -n "$dry" ]; then
+      ssh "$host" "cd '$path' && echo \"dry run: would fetch \$(find '$folder' -type f | wc -l) files, \$(du -sh '$folder' | cut -f1)\""
+    else
+      ssh "$host" "tar -cf - -C '$path' '$folder'" | tar -xf -
+    fi
   fi
 done
 echo
