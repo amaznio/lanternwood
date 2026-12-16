@@ -87,6 +87,14 @@ and open `http://localhost:3000/`.
   its port is never published: do not add `3306` to `ports`.
 - The admin page is plain HTTP. Keep it on `127.0.0.1`.
 
+## Keeping it private
+
+The Caddyfile sends `X-Robots-Tag: noindex` and serves a `robots.txt` that disallows everything, so well-behaved search
+engines will not list the site. That is a request, not a lock: anyone with the address can still open it, and the
+domain name is public anyway (certificates are logged in public Certificate Transparency logs). To restrict who can
+open it, either skip the https profile and use an SSH tunnel, or add `basic_auth` or an `@blocked not remote_ip ...`
+rule to `deploy/Caddyfile`.
+
 ## Licenses
 
 Each project keeps its own `LICENSE` file. Check them before you make this repo public.
