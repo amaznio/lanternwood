@@ -23,7 +23,7 @@ describe('HomePage', () => {
 
   it('has a section for every in-page link in the navigation', () => {
     const { container } = renderHome()
-    const anchors = navigation.flatMap((entry) => (entry.kind === 'link' ? [entry.href] : [])).filter((href) => href.startsWith('/#')).map((href) => href.slice(1))
+    const anchors = navigation.flatMap((entry) => (entry.kind === 'link' ? [entry.href] : entry.items.map((item) => item.href))).filter((href) => href.startsWith('/#')).map((href) => href.slice(1))
     expect(anchors.length).toBeGreaterThan(0)
     for (const href of anchors) expect(container.querySelector(href)).not.toBeNull()
   })

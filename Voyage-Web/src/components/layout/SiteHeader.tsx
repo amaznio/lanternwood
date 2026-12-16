@@ -14,7 +14,7 @@ export function SiteHeader() {
       <Container className="flex items-center justify-between gap-x-6 py-3.5 2xl:gap-x-8">
         <div className="shrink-0"><Brand href="/" /></div>
         <MainNav entries={navigation} className="min-w-0 max-xl:hidden" />
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="ml-6 flex shrink-0 items-center gap-3">
           <div className="max-xl:hidden"><AccountMenu /></div>
           <PlayButton size="sm" />
           <div className="xl:hidden"><MobileNav entries={navigation} /></div>

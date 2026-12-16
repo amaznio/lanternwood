@@ -7,8 +7,15 @@ const { name, links } = site
 /** The words of the homepage, in the order the page shows them. Change the copy here; no component holds any. */
 
 export const navigation: NavEntry[] = [
-  { kind: 'link', label: 'Features', href: '/#features' },
-  { kind: 'link', label: 'Gameplay', href: '/#gameplay' },
+  {
+    kind: 'menu',
+    label: 'Game',
+    items: [
+      { label: 'Features', href: '/#features' },
+      { label: 'Gameplay', href: '/#gameplay' },
+      { label: 'How to start', href: '/#start' },
+    ],
+  },
   {
     kind: 'menu',
     label: 'Database',
@@ -18,8 +25,6 @@ export const navigation: NavEntry[] = [
     ],
   },
   { kind: 'link', label: 'Highscores', href: '/highscores' },
-  { kind: 'link', label: 'Server info', href: '/#info' },
-  { kind: 'link', label: 'How to start', href: '/#start' },
 ]
 
 export const footerNavigation = [
