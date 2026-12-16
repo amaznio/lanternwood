@@ -111,12 +111,37 @@ root.use('/api/account/:action', express.json({ limit: '2kb' }), async (req, res
     res.status(503).json({ error: 'The game server did not answer.' });
   }
 });
+// The monster and item databases and the high scores (a list, one entry's page of facts, a picture): game data, read-only, passed on as
+// it is (pictures too) with the server's own cache time. Only these routes, only GET, only an id.
+const PUBLIC_URL = STATUS_URL ? new URL('./', STATUS_URL).href : null;
+const DB_ROUTES = {
+  mobs: { '': 'mobs', drops: 'mobs/drops', image: 'mobs/image', icon: 'mobs/icon' },
+  items: { '': 'items', info: 'items/info', icon: 'items/icon' },
+  rankings: { '': 'rankings' },
+};
+root.get(['/api/:db', '/api/:db/:what'], async (req, res, next) => {
+  const routes = DB_ROUTES[req.params.db];
+  if (!routes) { next(); return; }
+  const target = routes[req.params.what ?? ''];
+  const id = req.query.id;
+  const isList = target === 'mobs' || target === 'items' || target === 'rankings';
+  if (!PUBLIC_URL || target === undefined || (!isList && !/^\d{1,8}$/.test(String(id)))) { res.status(404).json({ error: 'Not here.' }); return; }
+  try {
+    const r = await fetch(new URL(target + (isList ? '' : `?id=${id}`), PUBLIC_URL), { signal: AbortSignal.timeout(isList ? 190000 : 5000) });
+    const type = r.headers.get('content-type');
+    if (type) res.type(type);
+    res.set('Cache-Control', r.ok ? (r.headers.get('cache-control') ?? 'public, max-age=600') : 'no-store');
+    res.status(r.status).send(Buffer.from(await r.arrayBuffer()));
+  } catch {
+    res.status(503).json({ error: 'The game server did not answer.' });
+  }
+});
 // The site's front page, "/": the built Voyage-Web (Server.SiteDir). Without a build "/" goes to the game.
 const SITE_DIR = ServerConfigs.SITE_DIR;
 const SITE_INDEX = path.join(SITE_DIR, 'index.html');
 if (fs.existsSync(SITE_INDEX)) {
   // (the site's own pages are one page that reads its address)
-  root.get(['/', '/index.html', '/login', '/register'], (req, res) => res.set('Cache-Control', 'no-cache').sendFile(SITE_INDEX));
+  root.get(['/', '/index.html', '/login', '/register', '/mobs', '/mobs/:id', '/items', '/items/:id', '/highscores'], (req, res) => res.set('Cache-Control', 'no-cache').sendFile(SITE_INDEX));
   // (the files of a build are named by their content: the browser may keep them)
   root.use(express.static(SITE_DIR, { index: false, setHeaders: (res, file) => { if (file.includes(`${path.sep}static${path.sep}`)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); } }));
 } else {
