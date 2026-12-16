@@ -1,38 +1,24 @@
-# Dependencies and build output
-node_modules/
-dist/
-target/
-build/
-out/
-Voyage-Client/public/Voyage.js
-Voyage-Client/public/Avatar.js
-Voyage-Editor/public/Editor.js
+# Each project keeps its own .gitignore for its build output, caches and local settings
+# (node_modules, dist, target, cache, Voyage.js, ...). This file covers only what sits at the repo root, and
+# patterns here are anchored with a leading slash so they can never hide source folders such as src/data or
+# net/packet/out.
 
 # Local settings and secrets
 .env
-conf/*.conf
 /conf/
 *.pem
 *.key
 
-# Runtime data
-cache/
-data/
-database/docker-db-data/
-database/docker-pg-db-data/
-docker-compose.override.yml
-logs/
+# Runtime data of the root docker-compose
+/data/
 *.log
 *.pid
 nohup.out
 
-# Game assets (made by the extractor from your own game files)
-voyage-assets*/
-wz-input/
+# Game assets (made by the extractor from your own game files): not in git, see README
+/voyage-assets*/
+/wz-input/
 
 # Editors and OS
-.idea/
-.vscode/
-*.iml
 .DS_Store
 Thumbs.db
