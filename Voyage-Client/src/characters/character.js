@@ -127,6 +127,7 @@ export class CharacterLook {
     this.dyeOf = new Map();
     this.artOf = new Map();   // an item id -> its art (node), to dye it live (setDye)
     ids.forEach((id, i) => { if (drawn[i]) this.artOf.set(id, drawn[i]); });
+    if (ci >= 0) { const art = wi >= 0 ? drawn[wi] : drawn[ci]; if (art) this.artOf.set(ids[ci], art); }   // (a cash weapon is drawn as the weapon's art)
     if (this.dyes) {
       ids.forEach((id, i) => { if (drawn[i] && this.dyes[id]) this.dyeOf.set(drawn[i], this.dyes[id]); });
       if (ci >= 0 && this.dyes[ids[ci]]) { const art = wi >= 0 ? drawn[wi] : drawn[ci]; if (art) this.dyeOf.set(art, this.dyes[ids[ci]]); }
