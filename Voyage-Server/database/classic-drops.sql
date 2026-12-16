@@ -1,3 +1,4 @@
+-- Run once on a database that has not had it (it is safe to run again): docker exec -i lanternwood-server mysql -uroot voyage < Voyage-Server/database/classic-drops.sql, then restart the server (drops are cached).
 -- Classic monster drops, copied from the v83 monster of the same name; each item is matched by NAME to the Classic item of that name (Classic reuses v83 item ids for other items). Drops with no Classic item of that name are left out.
 -- drop_data_v83 keeps the table as it was.
 CREATE TABLE IF NOT EXISTS drop_data_v83 AS SELECT * FROM drop_data;

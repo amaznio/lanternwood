@@ -102,6 +102,35 @@ final class ItemApi {
         return out;
     }
 
+    /**
+     * How many monsters drop each item. Only monsters of the world count (the same ones the item's page lists): the
+     * drop table can also hold rows for monsters this game does not have.
+     */
+    private static Map<Integer, Integer> droppedBy() {
+        DataProvider mobData = DataProviderFactory.getDataProvider(WZFiles.MOB);
+        MonsterInformationProvider mobs = MonsterInformationProvider.getInstance();
+        Map<Integer, Boolean> real = new HashMap<>();   // dropper -> is it a monster of the world
+        Map<Integer, java.util.Set<Integer>> byItem = new HashMap<>();
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT DISTINCT itemid, dropperid FROM drop_data WHERE itemid > 0");
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                int mob = rs.getInt(2);
+                if (real.computeIfAbsent(mob, m -> {
+                    String name = mobs.getMobNameFromId(m);
+                    return name != null && !name.isBlank() && mobData.getData(String.format("%07d.img", m)) != null;
+                })) {
+                    byItem.computeIfAbsent(rs.getInt(1), k -> new java.util.HashSet<>()).add(mob);
+                }
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException(e);
+        }
+        Map<Integer, Integer> out = new HashMap<>();
+        byItem.forEach((item, droppers) -> out.put(item, droppers.size()));
+        return out;
+    }
+
     private static void list(HttpExchange ex) throws IOException {
         byte[] body;
         synchronized (LOCK) {
@@ -116,7 +145,7 @@ final class ItemApi {
 
     private static byte[] buildList() {
         ItemInformationProvider items = ItemInformationProvider.getInstance();
-        Map<Integer, Integer> droppedBy = counts("SELECT itemid, COUNT(DISTINCT dropperid) FROM drop_data WHERE itemid > 0 GROUP BY itemid");
+        Map<Integer, Integer> droppedBy = droppedBy();
         Map<Integer, Integer> soldIn = counts("SELECT itemid, COUNT(DISTINCT shopid) FROM shopitems GROUP BY itemid");
         List<Map<String, Object>> out = new ArrayList<>();
         java.util.Set<Integer> seen = new java.util.HashSet<>();
