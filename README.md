@@ -57,6 +57,9 @@ use `ssh -L 8585:localhost:8585 user@host` to reach it.
 ### Everyday commands
 
 ```bash
+npm run up                              # after a change to the code or the homepage: rebuilds the homepage, then the containers
+npm run up:https                        # the same, with Caddy for HTTPS
+npm run build:web                       # only the homepage (the client serves Voyage-Web/dist, so a refresh shows it)
 docker compose restart voyage-server    # after a change to Voyage-Server/config.yaml or scripts/
 docker compose up -d --build            # after a change to code
 docker compose logs -f voyage-server

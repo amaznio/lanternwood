@@ -1,0 +1,11 @@
+{
+  "name": "lanternwood",
+  "private": true,
+  "description": "Scripts to build the homepage and run the stack. The apps keep their own package.json.",
+  "scripts": {
+    "build:web": "npm --prefix Voyage-Web ci && npm --prefix Voyage-Web run build",
+    "up": "npm run build:web && docker compose up -d --build",
+    "up:https": "npm run build:web && docker compose --profile https up -d --build",
+    "logs": "docker compose logs -f voyage-server"
+  }
+}
