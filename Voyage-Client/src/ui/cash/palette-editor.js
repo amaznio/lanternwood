@@ -49,7 +49,7 @@ export async function openPaletteEditor(g, paletteSlot) {
   const note = el('div', { style: 'font-size:12px;opacity:.8' }, 'Starts from the item’s original colors. The Palette is used up when you confirm.');
   const row = (label, r, n) => el('label', { style: 'display:flex;gap:8px;align-items:center' }, el('span', { style: 'width:88px;text-align:left' }, label), r, n);
   // quick starting points (shifts from the item's own colors, so the swatch is only a hint of the turn)
-  const PRESETS = [[0, -100, 35, '#e6e6ea'], [330, 0, 25, '#d68aa8'], [265, 0, 10, '#a58be0'], [200, 0, 25, '#8ec8e8'], [150, 0, 20, '#8fcfb4'], [50, 10, 25, '#e8d27a'], [0, -100, -60, '#4a4560']];
+  const PRESETS = [[0, 0, 0, '#e5e3e8'], [300, 15, 10, '#df8dad'], [240, -10, 12, '#ab91df'], [160, -15, 15, '#8dcfe7'], [95, -20, 10, '#8bc8ad'], [10, 20, 10, '#f3d177'], [235, -30, -40, '#534460']];
   const setAll = (h, s, b) => { [[hue, 0, h], [sat, 1, s], [bri, 2, b]].forEach(([r, i, v]) => { r.value = v; nums[i].value = v; }); apply(); };
   const presetRow = el('div', { style: 'display:flex;gap:8px;justify-content:center' }, ...PRESETS.map(([h, s, b, col]) =>
     el('button', { title: 'Start from this', style: `width:26px;height:26px;border-radius:50%;border:2px solid #fff8;background:${col};padding:0`, onclick: () => setAll(h, s, b) })));

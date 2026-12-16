@@ -20,28 +20,28 @@ export function unpackDye(dye) {
 }
 
 /**
- * Shifts one RGB colour (0-255 each, written into out[0..2]): the hue turned; then saturation toward / away from the
- * colour's own grey (so -100 is a grey with the same lightness, +100 twice as vivid); then brightness, which darkens
- * (-100: a fifth of the light left) or lightens (+100: four fifths of the way to white), the shading kept between.
+ * Shifts one RGB colour (0-255 each, written into out[0..2]) the way Classic's Palette seems to: in HSL, the hue turned
+ * by `hue` degrees and the saturation moved by `chroma` (-1..1, added, so a grey stays grey); then brightness
+ * (-1..1) lightens toward white or darkens (never quite to black or white: the shading stays). Colourless pixels (the
+ * black outlines, whites and greys) are only ever lightened, so an item keeps its outline when it is darkened. Each
+ * channel ends on a multiple of 17: the art is 4 bits a channel, and a dyed piece should look as crisp as the original.
  */
-function shift(r, g, b, hue, sMul, bri, out) {
+function shift(r, g, b, hue, chroma, bri, out) {
   const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-  if (hue && d) {
-    let h = 0;
-    if (max === r) h = ((g - b) / d) % 6; else if (max === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+  if (d) {
+    const l = (max + min) / 510, s = d / 255 / (1 - Math.abs(2 * l - 1));
+    let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
     h = (h * 60 + 360 + hue) % 360;
-    const s = d / max, v = max / 255, c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
-    const k = Math.floor(h / 60);
-    const rgb = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][k % 6];
+    const s2 = Math.max(0, Math.min(1, s + chroma)), c = (1 - Math.abs(2 * l - 1)) * s2, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+    const rgb = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][Math.floor(h / 60) % 6];
     r = (rgb[0] + m) * 255; g = (rgb[1] + m) * 255; b = (rgb[2] + m) * 255;
   }
-  if (sMul !== 1) {
-    const grey = 0.299 * r + 0.587 * g + 0.114 * b;
-    r = grey + (r - grey) * sMul; g = grey + (g - grey) * sMul; b = grey + (b - grey) * sMul;
-  }
-  const k = bri * 0.8;   // (never all the way to black or white: the item keeps its shading at either end)
-  const lift = (c) => Math.max(0, Math.min(255, k < 0 ? c * (1 + k) : c + (255 - c) * k));
-  out[0] = Math.round(lift(r)); out[1] = Math.round(lift(g)); out[2] = Math.round(lift(b));
+  const k = bri * 0.8;
+  const lift = (c) => {
+    if (k > 0) c += (255 - c) * k; else if (k < 0 && d) c *= 1 + k;
+    return Math.max(0, Math.min(255, Math.round(c / 17) * 17));
+  };
+  out[0] = lift(r); out[1] = lift(g); out[2] = lift(b);
 }
 
 /** A canvas holding the w x h part of img at (sx, sy), recoloured by the dye (null when the browser won't give its pixels). */
@@ -53,10 +53,10 @@ export function recolor(img, sx, sy, sw, sh, dye) {
   ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
   let data;
   try { data = ctx.getImageData(0, 0, sw, sh); } catch { return null; }   // (an image from another origin)
-  const px = data.data, sMul = 1 + sat / 100, bMul = bri / 100, out = [0, 0, 0];
+  const px = data.data, cMul = sat / 100, bMul = bri / 100, out = [0, 0, 0];
   for (let i = 0; i < px.length; i += 4) {
     if (!px[i + 3]) continue;
-    shift(px[i], px[i + 1], px[i + 2], hue, sMul, bMul, out);
+    shift(px[i], px[i + 1], px[i + 2], hue, cMul, bMul, out);
     px[i] = out[0]; px[i + 1] = out[1]; px[i + 2] = out[2];
   }
   ctx.putImageData(data, 0, 0);
