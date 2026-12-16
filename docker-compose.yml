@@ -44,7 +44,7 @@ services:
       - voyage-server
     ports:
       # For Caddy, or a reverse proxy of your own, on this machine.
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${CLIENT_PORT:-3000}:3000"
     volumes:
       - ${VOYAGE_ASSETS:-./voyage-assets-classic}:/voyage-assets:ro
       # client.conf, made by deploy/setup.sh with Relay.Servers pointing at voyage-server.

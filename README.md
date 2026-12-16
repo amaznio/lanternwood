@@ -87,6 +87,20 @@ and open `http://localhost:3000/`.
   its port is never published: do not add `3306` to `ports`.
 - The admin page is plain HTTP. Keep it on `127.0.0.1`.
 
+## Behind a Caddy or nginx that is already on the machine
+
+If ports 80/443 are taken, skip the `https` profile. Set `CLIENT_PORT` in `.env` to a free port (say 3100), then
+proxy a domain to it, e.g. in `/etc/caddy/Caddyfile`:
+
+```
+play.example.com {
+	header X-Robots-Tag "noindex, nofollow, noarchive"
+	reverse_proxy 127.0.0.1:3100
+}
+```
+
+Check it with `sudo caddy validate --config /etc/caddy/Caddyfile`, then `sudo systemctl reload caddy`.
+
 ## Keeping it private
 
 The Caddyfile sends `X-Robots-Tag: noindex` and serves a `robots.txt` that disallows everything, so well-behaved search
