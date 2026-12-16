@@ -5,7 +5,7 @@
  */
 import { Win, centred, cutText } from '../kit/win.js';
 import { TextField, uiText } from '../kit/wzui.js';
-import { CharacterLook, drawParts, lookCanvases, dropFrames } from '../../characters/character.js';
+import { CharacterLook, drawParts, partsBounds, lookCanvases, dropFrames } from '../../characters/character.js';
 import { equippedIds } from '../../game/game.js';
 import { permanent } from '../trade/itemguard.js';
 import { packDye, isDyed } from '../../items/dye.js';
@@ -15,7 +15,7 @@ import { CHAT_COLOR } from '../hud/statusbar.js';
 import { UI_W } from '../../render/view.js';
 
 const W = 300, H = 410;
-const PREVIEW = { x: 75, y: 58, w: 150, h: 150 }, ZOOM = 1.6;
+const PREVIEW = { x: 75, y: 58, w: 150, h: 150 };
 const ROWS = [
   { key: 'tone', label: 'Tone', min: 0, max: 359, y: 262 },
   { key: 'chroma', label: 'Chroma', min: -100, max: 100, y: 296 },
@@ -125,8 +125,16 @@ class PaletteWin extends Win {
     ctx.beginPath(); ctx.rect(P.x, P.y, P.w, P.h); ctx.clip();
     ctx.fillStyle = '#a9cfee'; ctx.fillRect(P.x, P.y, P.w, P.h);
     if (this.look) {
-      ctx.translate(P.x + P.w / 2, P.y + P.h - 28); ctx.scale(ZOOM, ZOOM); ctx.imageSmoothingEnabled = false;
-      try { drawParts(ctx, this.g.assets, this.look.compose(this.look.standAction(), 0), 0, 0, false); } catch { /* art still loading */ }
+      try {
+        const parts = this.look.compose(this.look.standAction(), 0), bb = partsBounds(this.g.assets, parts);
+        if (bb) {
+          // as large as fits (up to 1.5x) with a margin round it, the whole figure centred in the box
+          const z = Math.min(1.5, (P.w - 24) / (bb.x1 - bb.x0), (P.h - 24) / (bb.y1 - bb.y0));
+          ctx.translate(P.x + P.w / 2, P.y + P.h / 2); ctx.scale(z, z); ctx.imageSmoothingEnabled = false;
+          ctx.translate(-Math.round((bb.x0 + bb.x1) / 2), -Math.round((bb.y0 + bb.y1) / 2));
+          drawParts(ctx, this.g.assets, parts, 0, 0, false);
+        }
+      } catch { /* art still loading */ }
     } else uiText(ctx, 'Loading...', P.x + P.w / 2, P.y + P.h / 2 - 6, { color: '#fff', size: 12, align: 'center' });
     ctx.restore();
     ctx.strokeStyle = '#7f9db9'; ctx.strokeRect(P.x - 0.5, P.y - 0.5, P.w + 1, P.h + 1);

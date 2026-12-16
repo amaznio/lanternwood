@@ -438,6 +438,18 @@ function partSlice(assets, p) {
   return p.dye && s ? dyedSlice(s, p.dye) : s;
 }
 
+/** The box the parts cover, in the frame's own pixels ({ x0, y0, x1, y1 }, or null while the art is not loaded). */
+export function partsBounds(assets, parts) {
+  let b = null;
+  for (const p of parts) {
+    const s = partSlice(assets, p);
+    if (!s) continue;
+    b = b ? { x0: Math.min(b.x0, p.x), y0: Math.min(b.y0, p.y), x1: Math.max(b.x1, p.x + s.w), y1: Math.max(b.y1, p.y + s.h) }
+      : { x0: p.x, y0: p.y, x1: p.x + s.w, y1: p.y + s.h };
+  }
+  return b;
+}
+
 /**
  * whole: snap to the canvas's pixel grid (crisp: whole game pixels at scale 1, finer above it); false lets slow drifts
  * like a ghost's circle move freely.
