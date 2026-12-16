@@ -40,6 +40,6 @@ public class TimeCommand extends Command {
     public void execute(Client client, String[] params) {
         DateFormat dateFormat = new SimpleDateFormat("HH:mm:ss");
         dateFormat.setTimeZone(TimeZone.getDefault());
-        client.getPlayer().yellowMessage("Voyage-Server Time: " + dateFormat.format(new Date()));
+        client.getPlayer().yellowMessage("Lanternwood Server Time: " + dateFormat.format(new Date()));
     }
 }

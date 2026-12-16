@@ -286,7 +286,7 @@ export class Game {
         const got = await fetch('build.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null));
         if (!got?.id || got.id === BUILD || this.newBuild) return;
         this.newBuild = got.id;
-        this.hud.message('Voyage has been updated. Reload the page to get the new version.', CHAT_COLORS.notice);
+        this.hud.message('Lanternwood has been updated. Reload the page to get the new version.', CHAT_COLORS.notice);
       } catch { /* offline, or a server without it: nothing to say */ }
     };
     if (!this.buildWatch) { this.buildWatch = setInterval(newer, 60000); document.addEventListener('visibilitychange', newer); }

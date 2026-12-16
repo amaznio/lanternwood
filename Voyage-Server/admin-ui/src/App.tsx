@@ -45,7 +45,7 @@ export default function App() {
         {phase.kind === 'failed' && (
           <div className="mx-auto mt-[12vh] w-full max-w-sm px-4">
             <Card>
-              <CardHeader><CardTitle>Voyage server</CardTitle><CardDescription>{phase.message}</CardDescription></CardHeader>
+              <CardHeader><CardTitle>Lanternwood Admin Panel</CardTitle><CardDescription>{phase.message}</CardDescription></CardHeader>
             </Card>
           </div>
         )}
@@ -71,7 +71,7 @@ function SignIn({ message, onIn }: { message: string; onIn: () => void }) {
     <div className="mx-auto mt-[12vh] w-full max-w-sm px-4">
       <Card>
         <CardHeader>
-          <CardTitle>Voyage server</CardTitle>
+          <CardTitle>Lanternwood Admin Panel</CardTitle>
           <CardDescription>Sign in with the password set as ADMIN_PASSWORD (in config.yaml, or in the environment).</CardDescription>
         </CardHeader>
         <CardContent>
@@ -104,7 +104,7 @@ function Shell() {
     addEventListener('hashchange', open)
     return () => removeEventListener('hashchange', open)
   }, [])
-  useEffect(() => { document.title = `${TABS.find((t) => t.id === current)!.name} - Voyage server admin` }, [current])
+  useEffect(() => { document.title = `${TABS.find((t) => t.id === current)!.name} - Lanternwood Admin Panel` }, [current])
   // leaving the page with settings not yet saved asks first
   useEffect(() => {
     const ask = (e: BeforeUnloadEvent) => { if (dirty.current.size) { e.preventDefault(); e.returnValue = '' } }
@@ -150,7 +150,7 @@ function Shell() {
 function Brand() {
   return (
     <span className="inline-flex items-center gap-2.5 px-3.5 text-xl font-extrabold text-sidebar-foreground">
-      <span aria-hidden="true" className="size-3 rounded-full bg-play" />Voyage server
+      <span aria-hidden="true" className="size-3 rounded-full bg-play" />Lanternwood Admin Panel
     </span>
   )
 }

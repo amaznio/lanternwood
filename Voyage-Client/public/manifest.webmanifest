@@ -1,8 +1,8 @@
 {
   "id": "/voyage",
-  "name": "Voyage Client — Version 83 Web Client",
-  "short_name": "Voyage",
-  "description": "Play Voyage Client, a Version 83 web client.",
+  "name": "Lanternwood",
+  "short_name": "Lanternwood",
+  "description": "Play Lanternwood, a classic-era MapleStory server in your browser.",
   "start_url": "/play/",
   "scope": "/play/",
   "display": "fullscreen",

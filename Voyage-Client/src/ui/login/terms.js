@@ -1,5 +1,5 @@
 /**
- * Voyage's terms of service, shown in the login's terms window the first time an account logs in (until it is
+ * Lanternwood's terms of service, shown in the login's terms window the first time an account logs in (until it is
  * accepted). One entry per line: '# ' a heading, '- ' a point, '' a gap, anything else a paragraph.
  */
 export const TERMS = [
@@ -7,8 +7,8 @@ export const TERMS = [
   '',
   'Please read these terms before you play. Choosing OK means you agree to them. Choosing Cancel takes you back to the title screen.',
   '',
-  '# 1. About Voyage',
-  'Voyage is a free, fan-made game service run by volunteers. It is not made, endorsed or supported by Nexon or Wizet and has no connection to them. MapleStory and its content belong to their owners.',
+  '# 1. About Lanternwood',
+  'Lanternwood is a free, fan-made game service run by volunteers. It is not made, endorsed or supported by Nexon or Wizet and has no connection to them. MapleStory and its content belong to their owners.',
   '',
   '# 2. Your account',
   '- Keep your password to yourself. You are responsible for everything done on your account.',
@@ -26,7 +26,7 @@ export const TERMS = [
   '- Do not scam other players.',
   '',
   '# 5. No real money',
-  'Voyage is free to play. Items, mesos, characters and accounts have no real-world value and may not be sold or bought for real money.',
+  'Lanternwood is free to play. Items, mesos, characters and accounts have no real-world value and may not be sold or bought for real money.',
   '',
   '# 6. Staff decisions',
   'The staff may warn, mute, suspend or ban an account that breaks these terms, and may take back anything gained by breaking them.',
@@ -35,10 +35,10 @@ export const TERMS = [
   'The server keeps your account name, password and game data so that you can play. Chat and in-game actions may be logged to keep the game fair and safe.',
   '',
   '# 8. No guarantees',
-  'Voyage is offered as it is. The game may change, go offline or be reset at any time, and progress may be lost.',
+  'Lanternwood is offered as it is. The game may change, go offline or be reset at any time, and progress may be lost.',
   '',
   '# 9. Changes to these terms',
   'These terms may change. Playing after a change means you accept the new terms.',
   '',
-  'Thank you for playing Voyage!',
+  'Thank you for playing Lanternwood!',
 ];

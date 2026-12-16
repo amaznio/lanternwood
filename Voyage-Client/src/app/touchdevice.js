@@ -62,7 +62,7 @@ function landscapeOnly() {
   document.head.append(s);
   const note = document.createElement('div');
   note.id = 'turn-sideways';
-  note.innerHTML = `${PHONE}<b>Turn your phone sideways</b><span>Voyage is played in landscape.</span>`;
+  note.innerHTML = `${PHONE}<b>Turn your phone sideways</b><span>Lanternwood is played in landscape.</span>`;
   const put = () => document.body.append(note);
   if (document.body) put(); else addEventListener('DOMContentLoaded', put, { once: true });
   const lock = () => { try { globalThis.screen?.orientation?.lock?.('landscape')?.catch?.(() => {}); } catch { /* not here */ } };
