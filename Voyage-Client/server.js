@@ -116,7 +116,7 @@ root.use('/api/account/:action', express.json({ limit: '2kb' }), async (req, res
 const PUBLIC_URL = STATUS_URL ? new URL('./', STATUS_URL).href : null;
 const DB_ROUTES = {
   mobs: { '': 'mobs', drops: 'mobs/drops', image: 'mobs/image', icon: 'mobs/icon' },
-  items: { '': 'items', info: 'items/info', icon: 'items/icon' },
+  items: { '': 'items', info: 'items/info', icon: 'items/icon', npc: 'items/npc' },
   rankings: { '': 'rankings' },
 };
 root.get(['/api/:db', '/api/:db/:what'], async (req, res, next) => {

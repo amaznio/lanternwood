@@ -13,7 +13,7 @@ const sword: ItemDetail = {
   stats: [{ label: 'Weapon attack', value: 17 }], requires: { level: 10, str: 0, dex: 0, int: 0, luk: 0, fame: 0, jobs: 'Warrior' },
   drops: [{ mobId: 2, mob: 'Snail', mobLevel: 1, chance: 700, min: 1, max: 1, quest: false }], shops: [{ npcId: 20, npc: 'Sid', price: 50 }],
 }
-const service = (item: ItemDetail | null): ItemService => ({ list: async () => [], info: async () => item, iconUrl: (id) => `/icon?id=${id}` })
+const service = (item: ItemDetail | null): ItemService => ({ list: async () => [], info: async () => item, iconUrl: (id) => `/icon?id=${id}`, npcImageUrl: (id) => `/npc?id=${id}` })
 const renderPage = (item: ItemDetail | null) => render(<AccountProvider service={account} cache={new NoSessionCache()}><ItemPage itemId={1302000} service={service(item)} mobs={new NoMobService()} /></AccountProvider>)
 
 describe('ItemPage', () => {

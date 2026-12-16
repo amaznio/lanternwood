@@ -54,7 +54,7 @@ export function ItemPage({ itemId, service, mobs }: { itemId: number; service: I
                     </Card>
                     <Card className="flex flex-col gap-3 p-4 sm:p-6" aria-labelledby="item-sold">
                       <h2 id="item-sold" className="h3">Sold in</h2>
-                      <SoldIn item={item} />
+                      <SoldIn item={item} service={service} />
                     </Card>
                   </div>
                 </div>

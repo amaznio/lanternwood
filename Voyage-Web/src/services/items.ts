@@ -70,6 +70,8 @@ export interface ItemService {
   info(itemId: number, signal?: AbortSignal): Promise<ItemDetail | null>
   /** The address of an item's icon (null when there is no database). */
   iconUrl(itemId: number): string | null
+  /** The address of an NPC's picture (null when there is no database). */
+  npcImageUrl(npcId: number): string | null
 }
 
 type Rec = Record<string, unknown>
@@ -124,6 +126,10 @@ export class HttpItemService implements ItemService {
   iconUrl(itemId: number): string {
     return `${this.url}/icon?id=${itemId}`
   }
+
+  npcImageUrl(npcId: number): string {
+    return `${this.url}/npc?id=${npcId}`
+  }
 }
 
 /** The service of a site with no database: nothing is listed. */
@@ -133,6 +139,10 @@ export class NoItemService implements ItemService {
   }
 
   async info(): Promise<ItemDetail | null> {
+    return null
+  }
+
+  npcImageUrl(): null {
     return null
   }
 

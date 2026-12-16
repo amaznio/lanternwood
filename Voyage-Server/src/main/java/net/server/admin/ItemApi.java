@@ -13,6 +13,8 @@ import tools.Pair;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -64,6 +66,7 @@ final class ItemApi {
             case "/public/items" -> list(ex);
             case "/public/items/info" -> info(ex);
             case "/public/items/icon" -> MobApi.handle(ex, "/public/mobs/icon", "GET");
+            case "/public/items/npc" -> npcPicture(ex);
             default -> AdminServer.json(ex, 404, Map.of("error", "Not here."));
         }
     }
@@ -143,10 +146,29 @@ final class ItemApi {
         AdminServer.send(ex, 200, "application/json; charset=utf-8", body);
     }
 
+    /** How many shops sell each item, counting only the NPCs that exist in the world (as the item's page does). */
+    private static Map<Integer, Integer> soldIn() {
+        Data npcNames = DataProviderFactory.getDataProvider(WZFiles.STRING).getData("Npc.img");
+        Map<Integer, Integer> out = new HashMap<>();
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT DISTINCT i.itemid, s.shopid, s.npcid FROM shopitems i JOIN shops s ON s.shopid = i.shopid");
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Data entry = npcNames == null ? null : npcNames.getChildByPath(String.valueOf(rs.getInt("npcid")));
+                if (entry != null && !DataTool.getString(entry.getChildByPath("name"), "").isBlank()) {
+                    out.merge(rs.getInt("itemid"), 1, Integer::sum);
+                }
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException(e);
+        }
+        return out;
+    }
+
     private static byte[] buildList() {
         ItemInformationProvider items = ItemInformationProvider.getInstance();
         Map<Integer, Integer> droppedBy = droppedBy();
-        Map<Integer, Integer> soldIn = counts("SELECT itemid, COUNT(DISTINCT shopid) FROM shopitems GROUP BY itemid");
+        Map<Integer, Integer> soldIn = soldIn();
         List<Map<String, Object>> out = new ArrayList<>();
         java.util.Set<Integer> seen = new java.util.HashSet<>();
         for (Pair<Integer, String> item : items.getAllItems()) {
@@ -263,9 +285,12 @@ final class ItemApi {
                     int npc = rs.getInt("npcid");
                     Data entry = npcNames == null ? null : npcNames.getChildByPath(String.valueOf(npc));
                     String name = entry == null ? "" : DataTool.getString(entry.getChildByPath("name"), "");
+                    if (name.isBlank()) {
+                        continue;   // not an NPC of the world (a shop left from another version's data)
+                    }
                     Map<String, Object> row = new LinkedHashMap<>();
                     row.put("npc", npc);
-                    row.put("name", name.isBlank() ? "NPC " + npc : name);
+                    row.put("name", name);
                     row.put("price", rs.getInt("price"));
                     out.add(row);
                 }
@@ -274,5 +299,26 @@ final class ItemApi {
             throw new IllegalStateException(e);
         }
         return out;
+    }
+
+    /** An NPC's picture (its first standing frame), 404 when it has none. */
+    private static void npcPicture(HttpExchange ex) throws IOException {
+        String q = ex.getRequestURI().getQuery();
+        int id = 0;
+        if (q != null && q.matches("id=\\d{1,8}")) {
+            id = Integer.parseInt(q.substring(3));
+        }
+        for (Path root : new Path[] {DataProviderFactory.customsFolder(), DataProviderFactory.assetsFolder()}) {
+            if (root == null || id <= 0) {
+                continue;
+            }
+            Path p = root.resolve(String.format("Npc/%07d.img/stand/0.png", id));
+            if (Files.isRegularFile(p) && Files.size(p) > 100) {
+                ex.getResponseHeaders().set("Cache-Control", "public, max-age=86400");
+                AdminServer.send(ex, 200, "image/png", Files.readAllBytes(p));
+                return;
+            }
+        }
+        AdminServer.send(ex, 404, "text/plain; charset=utf-8", "No picture.".getBytes(StandardCharsets.UTF_8));
     }
 }
