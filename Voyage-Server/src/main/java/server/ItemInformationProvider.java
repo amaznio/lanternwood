@@ -1364,6 +1364,12 @@ public class ItemInformationProvider {
         return ret;
     }
 
+    /** What the item's description says (the words under its name in the game), or null. */
+    public String getDesc(int itemId) {
+        Data strings = getStringData(itemId);
+        return strings == null ? null : DataTool.getString("desc", strings, null);
+    }
+
     public String getMsg(int itemId) {
         if (msgCache.containsKey(itemId)) {
             return msgCache.get(itemId);

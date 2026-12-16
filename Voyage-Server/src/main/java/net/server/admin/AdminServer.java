@@ -162,6 +162,21 @@ public final class AdminServer {
                 publicStatus(ex);
                 return;
             }
+            // the high scores on the homepage: the game's characters, read-only
+            if (route.equals("/public/rankings")) {
+                RankApi.handle(ex, method);
+                return;
+            }
+            // the item database on the homepage: the game data, read-only
+            if (route.startsWith("/public/items")) {
+                ItemApi.handle(ex, route, method);
+                return;
+            }
+            // the monster database on the homepage: the game data, read-only
+            if (route.startsWith("/public/mobs")) {
+                MobApi.handle(ex, route, method);
+                return;
+            }
             // a player's own account from the homepage: its own sign-in, nothing of the admin's
             if (route.startsWith("/public/account/")) {
                 PlayerApi.handle(ex, route, method);
@@ -832,7 +847,7 @@ public final class AdminServer {
     }
 
     /** The folders an item's icon may be in, by the item's id: its own file's folder, then the one of its canvases. */
-    private static List<Path> iconPaths(int id) {
+    static List<Path> iconPaths(int id) {
         String eight = String.format("%08d", id), four = eight.substring(0, 4);
         List<Path> out = new ArrayList<>();
         for (Path root : new Path[] {DataProviderFactory.customsFolder(), DataProviderFactory.assetsFolder()}) {
@@ -974,7 +989,7 @@ public final class AdminServer {
         return (Map<String, Object>) parsed;
     }
 
-    private static String query(HttpExchange ex, String key) {
+    static String query(HttpExchange ex, String key) {
         String q = ex.getRequestURI().getRawQuery();
         if (q == null) {
             return null;
@@ -988,7 +1003,7 @@ public final class AdminServer {
         return null;
     }
 
-    private static long number(String s) {
+    static long number(String s) {
         try {
             return s == null ? 0 : Long.parseLong(s);
         } catch (NumberFormatException e) {
@@ -1000,7 +1015,7 @@ public final class AdminServer {
         send(ex, status, "application/json; charset=utf-8", Json.write(body).getBytes(StandardCharsets.UTF_8));
     }
 
-    private static void send(HttpExchange ex, int status, String type, byte[] body) throws IOException {
+    static void send(HttpExchange ex, int status, String type, byte[] body) throws IOException {
         ex.getResponseHeaders().set("Content-Type", type);
         ex.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
         ex.getResponseHeaders().set("X-Frame-Options", "DENY");

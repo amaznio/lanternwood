@@ -351,37 +351,46 @@ public final class PlayerApi {
      * the game's client picks them (a cash item over the slot it covers). Pet gear is not drawn.
      */
     private static Map<String, Object> look(int character, int skin, int hair, int face, int gender) {
-        Map<Integer, Integer> bySlot = new java.util.TreeMap<>();
-        List<Integer> ids = new ArrayList<>();
+        List<int[]> rows = new ArrayList<>();
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement("SELECT itemid, position FROM inventoryitems WHERE characterid = ? AND inventorytype = -1")) {
             ps.setInt(1, character);
             try (ResultSet rs = ps.executeQuery()) {
-                Map<Integer, Integer> normal = new java.util.HashMap<>(), cash = new java.util.HashMap<>();
                 while (rs.next()) {
-                    int slot = -rs.getInt("position"), item = rs.getInt("itemid");
-                    if (slot > 0 && slot < 100) {
-                        normal.put(slot, item);
-                    } else if (slot >= 100 && slot != 111 && !petPart(slot - 100)) {
-                        cash.put(slot - 100, item);
-                    } else if (slot == 111) {
-                        ids.add(item);
-                    }
+                    rows.add(new int[]{rs.getInt("itemid"), rs.getInt("position")});
                 }
-                bySlot.putAll(normal);
-                bySlot.putAll(cash);
             }
         } catch (SQLException e) {
             throw new IllegalStateException(e);
         }
-        List<Integer> worn = new ArrayList<>(bySlot.values());
-        worn.addAll(ids);
+        return lookOf(skin, hair, face, gender, rows);
+    }
+
+    /** The look from what a character wears: each worn item as {item id, position}. */
+    static Map<String, Object> lookOf(int skin, int hair, int face, int gender, List<int[]> worn) {
+        Map<Integer, Integer> bySlot = new java.util.TreeMap<>();
+        List<Integer> ids = new ArrayList<>();
+        Map<Integer, Integer> normal = new java.util.HashMap<>(), cash = new java.util.HashMap<>();
+        for (int[] row : worn) {
+            int slot = -row[1], item = row[0];
+            if (slot > 0 && slot < 100) {
+                normal.put(slot, item);
+            } else if (slot >= 100 && slot != 111 && !petPart(slot - 100)) {
+                cash.put(slot - 100, item);
+            } else if (slot == 111) {
+                ids.add(item);
+            }
+        }
+        bySlot.putAll(normal);
+        bySlot.putAll(cash);
+        List<Integer> equips = new ArrayList<>(bySlot.values());
+        equips.addAll(ids);
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("skin", skin);
         out.put("hair", hair);
         out.put("face", face);
         out.put("gender", gender);
-        out.put("equips", worn);
+        out.put("equips", equips);
         return out;
     }
 
