@@ -125,6 +125,8 @@ export class CharacterLook {
     this.equips = drawn.filter(Boolean);
     // the dye of each piece drawn: a cash weapon's art (drawn in the weapon's place) is dyed by the cash weapon's dye
     this.dyeOf = new Map();
+    this.artOf = new Map();   // an item id -> its art (node), to dye it live (setDye)
+    ids.forEach((id, i) => { if (drawn[i]) this.artOf.set(id, drawn[i]); });
     if (this.dyes) {
       ids.forEach((id, i) => { if (drawn[i] && this.dyes[id]) this.dyeOf.set(drawn[i], this.dyes[id]); });
       if (ci >= 0 && this.dyes[ids[ci]]) { const art = wi >= 0 ? drawn[wi] : drawn[ci]; if (art) this.dyeOf.set(art, this.dyes[ids[ci]]); }
@@ -159,6 +161,13 @@ export class CharacterLook {
   }
 
   /** An expression frame (the canvas, or the frame holding it) whose art has loaded. */
+  /** Dyes one worn item now (the Premium Palette's preview): 0 takes the dye off. The frames made so far are dropped. */
+  setDye(itemId, dye) {
+    const art = this.artOf?.get(itemId);
+    if (!art) return;
+    if (dye) this.dyeOf.set(art, dye); else this.dyeOf.delete(art);
+    dropFrames(this); this.composed = null;
+  }
   exprReady(n) { return !!n && (isCanvas(n) ? this.assets.ready(n) : Object.values(n).filter(isCanvas).every((c) => this.assets.ready(c))); }
   /**
    * The body's frames for an avatar pose. A ghost (`ghost`: 1 the Ghost Candy's, 2 the spaceship) takes its ghost*

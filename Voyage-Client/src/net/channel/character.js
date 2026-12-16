@@ -432,6 +432,8 @@ export class ChannelCharacter {
   distributeSp(skillId, count = 1) { const w = new PacketWriter(C.DISTRIBUTE_SP).int(Date.now() | 0).int(skillId); if (count > 1) w.int(count); this.send(w); }
   /** (Voyage's server) Right-click: asks to exchange an item for Aurora Stamps; the server answers with its own dialog. */
   stampExchange(inv, slot, itemId) { this.send(new PacketWriter(C.STAMP_EXCHANGE).byte(inv).short(slot).int(itemId)); }
+  /** (Voyage's server) Premium Palette: the palette's Cash slot, the item's slot (negative: worn; else Deco), the dye. */
+  paletteApply(paletteSlot, itemSlot, hue, sat, bri) { this.send(new PacketWriter(C.PALETTE_APPLY).short(paletteSlot).short(itemSlot).short(hue).short(sat).short(bri)); }
   /** USE_RETURN_SCROLL / USE_SKILL_BOOK: tick, the item's slot, its id. */
   useReturnScroll(slot, itemId) { this.send(new PacketWriter(C.USE_RETURN_SCROLL).int(Date.now() | 0).short(slot).int(itemId)); }
   /** ITEM_SORT (gather: stacks merged, gaps closed) / ITEM_SORT2 (sort by item id): tick, the inventory. */

@@ -205,8 +205,9 @@ public enum RecvOpcode {
     MTS_OPERATION(0xFD),
     USE_MAPLELIFE(0x100),
     USE_HAMMER(0x104),
-    STAMP_EXCHANGE(0x105),
-    CRAFT_ITEM(0x106);   // Voyage's: make an item at a crafting station   // Voyage's: right-click an item to exchange it for Aurora Stamps
+    STAMP_EXCHANGE(0x105),   // Voyage's: right-click an item to exchange it for Aurora Stamps
+    CRAFT_ITEM(0x106),   // Voyage's: make an item at a crafting station
+    PALETTE_APPLY(0x107);   // Voyage's: the Premium Palette's chosen dye
 
     private int code = -2;
 

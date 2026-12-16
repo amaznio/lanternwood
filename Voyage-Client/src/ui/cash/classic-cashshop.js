@@ -27,7 +27,7 @@ const num = (k) => /^\d+$/.test(k);
 
 /** Which category and sub-category (by the names in Etc/CashShopCategory.img) a commodity is listed under. */
 function classify(itemId) {
-  if (itemId === 5680100) return ['Beauty', 'Misc'];   // the Gender Change Coupon (ours)
+  if (itemId === 5680100 || itemId === 5782003) return ['Beauty', 'Misc'];   // the Gender Change Coupon and the Premium Palette (ours)
   const k = Math.floor(itemId / 10000), k3 = Math.floor(itemId / 1000);
   if (k === 910) return ['Seasonal', 'Packages'];
   if (itemId === 5222000 || k === 522) return ['Special', 'Mystery Fashion Crate'];

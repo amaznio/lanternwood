@@ -25,6 +25,7 @@ import net.netty.LoginServer;
 import net.opcodes.RecvOpcode;
 import net.server.channel.handlers.AcceptFamilyHandler;
 import net.server.channel.handlers.CraftItemHandler;
+import net.server.channel.handlers.PaletteApplyHandler;
 import net.server.channel.handlers.AdminChatHandler;
 import net.server.channel.handlers.AdminCommandHandler;
 import net.server.channel.handlers.AdminShopHandler;
@@ -417,6 +418,7 @@ public final class PacketProcessor {
         registerHandler(RecvOpcode.FAMILY_SUMMON_RESPONSE, new FamilySummonResponseHandler());
         registerHandler(RecvOpcode.USE_HAMMER, new UseHammerHandler());
         registerHandler(RecvOpcode.STAMP_EXCHANGE, new StampExchangeHandler());
+        registerHandler(RecvOpcode.PALETTE_APPLY, new PaletteApplyHandler());
         registerHandler(RecvOpcode.CRAFT_ITEM, new CraftItemHandler());
         registerHandler(RecvOpcode.SCRIPTED_ITEM, new ScriptedItemHandler());
         registerHandler(RecvOpcode.TOUCHING_REACTOR, new TouchReactorHandler());

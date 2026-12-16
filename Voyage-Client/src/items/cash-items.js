@@ -16,6 +16,7 @@ import { notify } from '../ui/hud/notifier.js';
 import { TeleportWin } from '../ui/cash/teleport.js';
 import { NewYearCardWin } from '../ui/social/newyear.js';
 import { RemoteGachaponWin, KarmaWin, HammerWin, VegaWin } from '../ui/cash/item-tools.js';
+import { openPaletteEditor } from '../ui/cash/palette-editor.js';
 import { MapleLifeWin } from '../ui/cash/maplelife.js';
 import { OwlWin, OwlResultWin } from '../ui/cash/owl.js';
 import { KiteInputWin, KiteMessageWin, MemoSendWin, CancelRequestWin, CancelResultWin, TransformWin } from '../ui/cash/forms.js';
@@ -104,6 +105,7 @@ export class GameCashItems {
       || (id === 5060000 ? this.useItemTagBare : null)
       || (id === 5680100 || (id >= 5680002 && id <= 5680011) ? this.useCashBare : null)   // the Gender Change Coupon (ours), an Outfit Set Coupon
       || (type === 553 ? this.useCashBare : null)
+      || (id === 5782003 ? this.openPremiumPalette : null)   // the Premium Palette: pick the colors yourself
       || (type === 578 ? this.useCashBare : null)   // a Palette (Voyage): the server asks which item in a dialog
       || (Math.floor(id / 1000) === 5281 ? this.useEffectCash : null);
     if (!run) return false;
@@ -152,6 +154,8 @@ export class GameCashItems {
   useItemTagBare(slot) { this.sendCashItem(slot, 5060000, (w) => w.short(0)); }
   /** 553xxxx: sent as it is on a double-click (5280xxx, the other way round, does nothing). */
   useCashBare(slot, id) { this.sendCashItem(slot, id); }
+  /** The Premium Palette: its editor (hue / saturation / brightness sliders, shown on your character); the server checks it all. */
+  openPremiumPalette(slot) { openPaletteEditor(this, slot); }
   /**
    * 5281xxx (Passed Gas, Floral Scent): an item the client has no data for does nothing; while one of yours is out,
    * or you stand in an item's mist that has started, "An Effect Item is currently in use..."; otherwise sent as it is.

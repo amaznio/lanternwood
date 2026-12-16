@@ -104,6 +104,33 @@ public final class Palettes {
         return null;
     }
 
+    /**
+     * The Premium Palette: the player's own dye (hue 0-359, saturation and brightness -100..100, not all zero) on the
+     * item, from the palette in that Cash slot. Null on success, else what to tell the player.
+     */
+    public static String applyPremium(Client c, short paletteSlot, Item target, int hue, int sat, int bri) {
+        Character chr = c.getPlayer();
+        Item palette = chr.getInventory(InventoryType.CASH).getItem(paletteSlot);
+        if (palette == null || palette.getItemId() != PREMIUM || palette.getQuantity() < 1) {
+            return "You no longer have that palette.";
+        }
+        if (hue < 0 || hue > 359 || sat < -100 || sat > 100 || bri < -100 || bri > 100 || (hue == 0 && sat == 0 && bri == 0)) {
+            return "That is not a color the Palette can make.";
+        }
+        if (target == null || !stillHeld(chr, target) || !dyeable(target)) {
+            return "That item can't be dyed.";
+        }
+        Equip equip = (Equip) target;
+        int dye = Dye.pack(hue, sat, bri);
+        if (dye == equip.getDye()) {
+            return "The item already has that color.";
+        }
+        equip.setDye(dye);
+        InventoryManipulator.removeFromSlot(c, InventoryType.CASH, paletteSlot, (short) 1, false);
+        refresh(c, equip);
+        return null;
+    }
+
     private static boolean stillHeld(Character chr, Item item) {
         Inventory inv = chr.getInventory(item.getPosition() < 0 ? InventoryType.EQUIPPED : InventoryType.DECO);
         return inv.getItem(item.getPosition()) == item;
