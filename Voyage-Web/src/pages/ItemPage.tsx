@@ -23,10 +23,15 @@ export function ItemPage({ itemId, service, mobs }: { itemId: number; service: I
     <>
       <SiteHeader />
       <main id="main">
-        <PageHeader trail={[{ label: 'Database' }, { label: 'Items', href: '/items' }, { label: item?.name ?? '…' }]} title={item?.name ?? 'Item'}>
+        <PageHeader
+          trail={[{ label: 'Database' }, { label: 'Items', href: '/items' }, { label: item?.name ?? '…' }]}
+          title={item?.name ?? 'Item'}
+          media={item && <PixelImage src={service.iconUrl(item.id)} alt={item.name} className="size-20 md:size-24" />}
+          tags={item && <>{item.cash && <Tag solid>Cash</Tag>}{item.quest && <Tag>Quest item</Tag>}</>}
+        >
           {item ? item.type : undefined}
         </PageHeader>
-        <Surface as="section" theme="light" className="py-10">
+        <Surface as="section" theme="light" className="py-8">
           <Container className="flex flex-col gap-6">
             {state.status === 'loading' && <p role="status" className="text-muted-foreground">Loading…</p>}
             {state.status === 'failed' && <p role="alert" className="text-destructive">The item could not be loaded. Try again in a moment.</p>}
@@ -35,12 +40,6 @@ export function ItemPage({ itemId, service, mobs }: { itemId: number; service: I
             )}
             {item && (
               <>
-                <div className="flex flex-wrap items-center gap-4">
-                  <PixelImage src={service.iconUrl(item.id)} alt={item.name} className="size-20" />
-                  {item.cash && <Tag solid>Cash</Tag>}
-                  {item.quest && <Tag>Quest item</Tag>}
-                  <a href="/items" className="ui ml-auto text-foreground underline underline-offset-2">All items</a>
-                </div>
                 <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                   <Card className="flex flex-col gap-3 p-4 sm:p-6" aria-labelledby="item-facts">
                     <h2 id="item-facts" className="h3">About</h2>

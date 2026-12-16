@@ -33,10 +33,15 @@ export function MobPage({ mobId, service }: { mobId: number; service: MobService
     <>
       <SiteHeader />
       <main id="main">
-        <PageHeader trail={[{ label: 'Database' }, { label: 'Mobs', href: '/mobs' }, { label: mob?.name ?? '…' }]} title={mob?.name ?? 'Mob'}>
+        <PageHeader
+          trail={[{ label: 'Database' }, { label: 'Mobs', href: '/mobs' }, { label: mob?.name ?? '…' }]}
+          title={mob?.name ?? 'Mob'}
+          media={mob && <PixelImage src={service.imageUrl(mob.id)} alt={mob.name} className="size-24 md:size-28" />}
+          tags={mob?.boss ? <Tag solid>Boss</Tag> : undefined}
+        >
           {mob ? `Level ${mob.level}${mob.boss ? ', a boss' : ''}` : undefined}
         </PageHeader>
-        <Surface as="section" theme="light" className="py-10">
+        <Surface as="section" theme="light" className="py-8">
           <Container className="flex flex-col gap-6">
             {list.status === 'loading' && <p role="status" className="text-muted-foreground">Loading…</p>}
             {list.status === 'failed' && <p role="alert" className="text-destructive">The monster could not be loaded. Try again in a moment.</p>}
@@ -45,11 +50,6 @@ export function MobPage({ mobId, service }: { mobId: number; service: MobService
             )}
             {mob && (
               <>
-                <div className="flex items-center gap-4">
-                  <PixelImage src={service.imageUrl(mob.id)} alt={mob.name} className="size-28" />
-                  {mob.boss && <Tag solid>Boss</Tag>}
-                  <a href="/mobs" className="ui ml-auto text-foreground underline underline-offset-2">All mobs</a>
-                </div>
                 <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
                   <Drops mob={mob} service={service} />
                   <MapList mob={mob} />
