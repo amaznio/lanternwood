@@ -42,4 +42,16 @@ export interface SiteConfig {
    * bottom). Without one the stage is plain grey.
    */
   characterStageUrl: string | null
+  /**
+   * Where the monster database is: the address that lists the monsters (`/`), and gives a monster's drops (`/drops`),
+   * its picture (`/image`) and an item's icon (`/icon`). Without one the Database's monster page has nothing to show.
+   */
+  mobsUrl: string | null
+  /**
+   * Where the item database is: the address that lists the items (`/`), gives one item's facts (`/info`) and its icon
+   * (`/icon`). Without one the Database's item pages have nothing to show.
+   */
+  itemsUrl: string | null
+  /** Where the high scores come from: the address that lists the characters, best first. Without one the page has nothing to show. */
+  rankingsUrl: string | null
 }

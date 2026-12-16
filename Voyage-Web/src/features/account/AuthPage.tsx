@@ -25,7 +25,7 @@ export function AuthPage({ title, lede, children, alternative }: AuthPageProps) 
       <Container className="flex flex-col gap-10 py-6">
         <header className="flex items-center justify-between"><Brand href="/" /></header>
         <main className="mx-auto flex w-full max-w-md flex-col gap-6 pb-16">
-          <Card theme="light" className="flex flex-col gap-6 p-8">
+          <Card theme="light" className="flex flex-col gap-6 p-6 sm:p-8">
             <div className="flex flex-col gap-2">
               <h1 className="h1">{title}</h1>
               <p className="body-paper text-muted-foreground">{lede}</p>

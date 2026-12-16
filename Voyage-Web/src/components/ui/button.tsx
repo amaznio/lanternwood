@@ -24,6 +24,7 @@ export const buttonVariants = cva(
         default: 'px-[18px] py-2.5 text-[15px]',
         sm: 'px-4 py-2 text-[15px]',
         lg: 'px-[38px] py-4 text-[19px]',
+        icon: 'size-(--control-min)',
       },
     },
     defaultVariants: { variant: 'default', size: 'default' },

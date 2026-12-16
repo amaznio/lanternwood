@@ -20,7 +20,7 @@ export function ServerInfo({ rates }: { rates: Rates | null }) {
           <LinkButton href={site.links.rules} variant="outline">{serverInfo.rulesLabel}</LinkButton>
         </div>
       </div>
-      <Card theme="light" className="min-w-0 flex-[1_1_440px] px-7 pt-2 pb-3.5">
+      <Card theme="light" className="min-w-0 flex-[1_1_440px] px-5 pt-2 pb-3.5 sm:px-7">
         <KeyValueList rows={resolveInfoRows(serverInfo.rows, rates)} />
       </Card>
     </Section>

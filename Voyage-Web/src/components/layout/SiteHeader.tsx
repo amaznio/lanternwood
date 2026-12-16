@@ -5,16 +5,19 @@ import { Surface } from '@/components/primitives/Surface'
 import { AccountMenu } from '@/features/account/AccountMenu'
 import { Brand } from './Brand'
 import { MainNav } from './MainNav'
+import { MobileNav } from './MobileNav'
 
+/** The top of every page: the brand, the navigation (in a panel on a narrow screen), the account and Play. */
 export function SiteHeader() {
   return (
-    <Surface as="header" className="border-b border-border">
-      <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-3.5">
-        <Brand />
-        <MainNav entries={navigation} />
+    <Surface as="header" className="sticky top-0 z-30 border-b border-border">
+      <Container className="flex items-center justify-between gap-x-8 py-3.5">
+        <Brand href="/" />
+        <MainNav entries={navigation} className="max-xl:hidden" />
         <div className="flex items-center gap-3">
-          <AccountMenu />
+          <div className="max-xl:hidden"><AccountMenu /></div>
           <PlayButton size="sm" />
+          <div className="xl:hidden"><MobileNav entries={navigation} /></div>
         </div>
       </Container>
     </Surface>

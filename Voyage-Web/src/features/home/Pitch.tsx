@@ -13,7 +13,7 @@ export function Pitch({ status }: { status: ServerStatus }) {
         <OnlineIndicator status={status} />
         <span className="label text-muted-foreground uppercase">{hero.badge}</span>
       </div>
-      <h1 className="display text-foreground">{hero.title}</h1>
+      <h1 className="display text-[clamp(2.5rem,11.5vw,3.75rem)]! text-foreground">{hero.title}</h1>
       <p className="max-w-[560px] text-[19px] leading-[1.55] text-foreground">{hero.lede}</p>
       <div className="flex flex-wrap items-center gap-3.5">
         <PlayButton size="lg" label="Play now" />

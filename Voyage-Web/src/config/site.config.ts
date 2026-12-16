@@ -13,7 +13,7 @@ export const site: SiteConfig = {
     register: '/register',
     rules: '#',
     updates: '#',
-    highscores: '#',
+    highscores: '/highscores',
     discord: '#',
     feedback: '#',
   },
@@ -22,4 +22,7 @@ export const site: SiteConfig = {
   avatarUrl: '/play/Avatar.js',
   // the Henesys backdrop of the game's cash shop preview
   characterStageUrl: '/play/assets/UI/_Canvas/CashShopUI.img/preview/layer_preview_back0.png',
+  mobsUrl: '/api/mobs',
+  itemsUrl: '/api/items',
+  rankingsUrl: '/api/rankings',
 }

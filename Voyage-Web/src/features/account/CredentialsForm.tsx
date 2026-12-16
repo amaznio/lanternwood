@@ -35,7 +35,7 @@ export function CredentialsForm({ submitLabel, passwordFor, hints, onSubmit }: C
       <FormField label="ID" name="name" autoComplete="username" maxLength={12} required autoCapitalize="none" spellCheck={false} hint={hints?.name} />
       <FormField label="Password" name="password" type="password" autoComplete={passwordFor === 'new' ? 'new-password' : 'current-password'} maxLength={12} required hint={hints?.password} />
       {error && <p role="alert" className="ui text-destructive">{error}</p>}
-      <Button type="submit" variant="play" size="lg" disabled={busy} className="self-start">{busy ? 'One moment…' : submitLabel}</Button>
+      <Button type="submit" variant="play" size="lg" disabled={busy} className="w-full sm:w-auto sm:self-start">{busy ? 'One moment…' : submitLabel}</Button>
     </form>
   )
 }

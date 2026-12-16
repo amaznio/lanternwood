@@ -1,4 +1,5 @@
 import { site } from '@/config/site.config'
+import heroScreenshot from '@/assets/hero-screenshot.jpg'
 import type { Feature, GameplayEntry, InfoRow, NavEntry, RateEntry, Step } from './types'
 
 const { name, links } = site
@@ -6,20 +7,19 @@ const { name, links } = site
 /** The words of the homepage, in the order the page shows them. Change the copy here; no component holds any. */
 
 export const navigation: NavEntry[] = [
-  { kind: 'link', label: 'Features', href: '#features' },
-  { kind: 'link', label: 'Gameplay', href: '#gameplay' },
+  { kind: 'link', label: 'Features', href: '/#features' },
+  { kind: 'link', label: 'Gameplay', href: '/#gameplay' },
   {
     kind: 'menu',
     label: 'Database',
     items: [
-      { label: 'Mobs', href: '#' },
-      { label: 'Items', href: '#' },
-      { label: 'NPCs', href: '#' },
-      { label: 'Quests', href: '#' },
+      { label: 'Mobs', href: '/mobs' },
+      { label: 'Items', href: '/items' },
     ],
   },
-  { kind: 'link', label: 'Server info', href: '#info' },
-  { kind: 'link', label: 'How to start', href: '#start' },
+  { kind: 'link', label: 'Highscores', href: '/highscores' },
+  { kind: 'link', label: 'Server info', href: '/#info' },
+  { kind: 'link', label: 'How to start', href: '/#start' },
 ]
 
 export const footerNavigation = [
@@ -37,9 +37,7 @@ export const hero = {
   title: 'Classic-era adventure, one tab away.',
   lede: `${name} is a community-run classic MapleStory server that lives in your browser. No download, no launcher, no patching. Make an ID, pick a class and you are hunting in a minute.`,
   note: 'Works on desktop and phone. Same ID everywhere.',
-  screenshot: { alt: 'Placeholder: in-game screenshot' },
-  screenshotMeta: { size: 'In-game · 1280 × 720', place: 'Hunting ground' },
-  stamp: 'Now open',
+  screenshot: { src: heroScreenshot, alt: 'A level 70 Assassin hunting mushrooms in Henesys Hunting Ground I' },
 }
 
 /**

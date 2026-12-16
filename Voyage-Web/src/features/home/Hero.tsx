@@ -3,7 +3,6 @@ import type { ServerStatus } from "@/services/serverStatus";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/primitives/Container";
 import { ImageFrame } from "@/components/primitives/ImageFrame";
-import { Stamp } from "@/components/primitives/Stamp";
 import { CharacterCard } from "@/features/account/CharacterCard";
 import { useAccount } from "@/hooks/useAccount";
 import { Surface } from "@/components/primitives/Surface";
@@ -15,9 +14,9 @@ import { RatesStrip } from "./RatesStrip";
 export function Hero({ status }: { status: ServerStatus }) {
   const { session } = useAccount();
   return (
-    <Surface as="section" id="top" className="scroll-mt-4">
-      <Container className="flex flex-col gap-14 py-18">
-        <div className="flex flex-wrap items-center gap-12">
+    <Surface as="section" id="top" className="scroll-mt-20">
+      <Container className="flex flex-col gap-10 py-10 md:gap-14 md:py-18">
+        <div className="flex flex-wrap items-center gap-8 md:gap-12">
           {session.in ? (
             <WelcomeBack session={session} />
           ) : (
@@ -29,20 +28,7 @@ export function Hero({ status }: { status: ServerStatus }) {
                 <CharacterCard character={session.character} />
               </Card>
             ) : (
-              <Card theme="light" className="overflow-hidden px-3.5 pt-3.5">
-                <ImageFrame picture={hero.screenshot} />
-                <div className="flex flex-wrap justify-between gap-2 px-0.5 pt-3 pb-3.5">
-                  <span className="label font-bold text-foreground uppercase">
-                    {hero.screenshotMeta.size}
-                  </span>
-                  <span className="label text-muted-foreground uppercase">
-                    {hero.screenshotMeta.place}
-                  </span>
-                </div>
-              </Card>
-            )}
-            {!session.in && (
-              <Stamp className="absolute top-6.5 right-6.5">{hero.stamp}</Stamp>
+              <ImageFrame picture={hero.screenshot} aspect="2576 / 1186" className="rounded-xl" />
             )}
           </div>
         </div>

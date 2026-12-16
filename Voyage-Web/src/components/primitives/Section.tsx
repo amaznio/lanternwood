@@ -15,9 +15,9 @@ interface SectionProps extends Pick<SurfaceProps, 'theme' | 'level'> {
 }
 
 /** A full-width band holding one column of content. */
-export function Section({ id, theme, level, gap = 'gap-10', padding = 'py-22', className, children }: SectionProps) {
+export function Section({ id, theme, level, gap = 'gap-10', padding = 'py-14 md:py-22', className, children }: SectionProps) {
   return (
-    <Surface as="section" id={id} theme={theme} level={level} className="scroll-mt-4">
+    <Surface as="section" id={id} theme={theme} level={level} className="scroll-mt-20">
       <Container className={cn('flex flex-col', padding, gap, className)}>{children}</Container>
     </Surface>
   )
