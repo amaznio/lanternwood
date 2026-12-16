@@ -73,6 +73,7 @@ public class Equip extends Item {
     private short str, dex, _int, luk, hp, mp, watk, matk, wdef, mdef, acc, avoid, hands, speed, jump, vicious;
     private float itemExp;
     private int ringid = -1;
+    private int dye;   // Voyage: the Palette dye on this equip (see client.inventory.Dye); 0 = original colours
     private boolean wear = false;
     private boolean isUpgradeable, isElemental = false;    // timeless or reverse, or any equip that could levelup on GMS for all effects
 
@@ -109,6 +110,7 @@ public class Equip extends Item {
         ret.jump = jump;
         ret.flag = flag;
         ret.vicious = vicious;
+        ret.dye = dye;
         ret.upgradeSlots = upgradeSlots;
         ret.itemLevel = itemLevel;
         ret.itemExp = itemExp;
@@ -720,6 +722,14 @@ public class Equip extends Item {
 
     public void setVicious(int i) {
         this.vicious = (short) i;
+    }
+
+    public int getDye() {
+        return dye;
+    }
+
+    public void setDye(int dye) {
+        this.dye = dye;
     }
 
     public int getRingId() {

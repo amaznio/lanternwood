@@ -311,12 +311,14 @@ export class GameLooks {
   /** Your avatar look as the server sends others': what shows in each slot, what's hidden under cash, the cash weapon, your pets. */
   myLookData() {
     const s = this.stats || {}, eq = this.inventory?.equipped || {}, equips = {}, masked = {};
+    const dyes = {};   // slot -> Palette dye, as the server sends it
     for (const [k, it] of Object.entries(eq)) {
       const n = -Number(k);
-      if (n > 0 && n < 100) { if (eq[-(n + 100)]) masked[n] = it.id; else equips[n] ??= it.id; }
-      else if (n > 100 && n !== 111) { equips[n - 100] = it.id; }
+      if (n > 0 && n < 100) { if (eq[-(n + 100)]) masked[n] = it.id; else { equips[n] ??= it.id; if (it.dye) dyes[n] = it.dye; } }
+      else if (n > 100 && n !== 111) { equips[n - 100] = it.id; if (it.dye) dyes[n - 100] = it.dye; else delete dyes[n - 100]; }
     }
-    return { gender: s.gender ?? 0, skin: s.skin ?? 0, face: s.face, hair: s.hair, mega: false, equips, masked, cashWeapon: eq[-111]?.id || 0,
+    if (eq[-111]?.dye) dyes[111] = eq[-111].dye;
+    return { gender: s.gender ?? 0, skin: s.skin ?? 0, face: s.face, hair: s.hair, mega: false, equips, masked, cashWeapon: eq[-111]?.id || 0, dyes,
       pets: this.petsOf(this.player.id).map((p) => p?.id || 0) };
   }
 

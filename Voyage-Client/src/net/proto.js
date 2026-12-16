@@ -32,6 +32,8 @@ export function readCharLook(r) {
   for (let slot = r.ubyte(); slot !== 0xff; slot = r.ubyte()) look.masked[slot] = r.int();
   look.cashWeapon = r.int();
   look.pets = [r.int(), r.int(), r.int()];
+  look.dyes = {};   // Voyage: slot -> the Palette dye of what shows there (the cash weapon under 111)
+  for (let n = r.ubyte(); n > 0; n--) { const slot = r.ubyte(); look.dyes[slot] = r.int(); }
   return look;
 }
 
@@ -43,13 +45,31 @@ export function writeCharLook(w, look) {
   for (const [slot, id] of Object.entries(look.masked || {})) w.byte(Number(slot)).int(id);
   w.byte(0xff).int(look.cashWeapon || 0);
   for (let i = 0; i < 3; i++) w.int(look.pets?.[i] || 0);
+  const dyes = Object.entries(look.dyes || {});
+  w.byte(dyes.length);
+  for (const [slot, dye] of dyes) w.byte(Number(slot)).int(dye);
 }
 
 /** Item ids to render: the visible slots (not the pet's equip, 14), and the cash weapon drawn over the weapon. */
 export function lookEquipIds(look) {
   const ids = Object.entries(look.equips).filter(([s]) => Number(s) !== 14 && !(Number(s) >= 21 && Number(s) <= 48)).map(([, id]) => id);   // not what pets wear
   if (look.cashWeapon) ids.push(look.cashWeapon);
+  ids.dyes = lookDyes(look);
   return ids;
+}
+
+/**
+ * The Palette dyes of a look by item id ({ itemId: dye }): the server sends them by slot. The list lookEquipIds and
+ * equippedIds return carries them as its `dyes`, which CharacterLook reads, so every place that draws a look from one
+ * of those lists draws it dyed.
+ */
+export function lookDyes(look) {
+  const out = {};
+  for (const [slot, dye] of Object.entries(look.dyes || {})) {
+    const id = Number(slot) === 111 ? look.cashWeapon : look.equips?.[slot];
+    if (id && dye) out[id] = dye;
+  }
+  return out;
 }
 
 /**
@@ -85,8 +105,8 @@ export function writeItemSlot(w, item) {
     w.byte(item.slots ?? 0).byte(item.level ?? 0);
     for (const k of ['str', 'dex', 'int', 'luk', 'hp', 'mp', 'watk', 'matk', 'wdef', 'mdef', 'acc', 'avoid', 'hands', 'speed', 'jump']) w.short(item[k] ?? 0);
     w.string(item.owner ?? '').short(item.flag ?? 0);
-    w.byte(0).byte(item.itemLevel ?? 0).int(item.itemExp ?? 0).int(item.vicious ?? 0);
-    if (!item.cash) w.long(150842304000000000n);
+    if (item.cash) w.int(item.dye ?? 0).zero(6);
+    else w.byte(0).byte(item.itemLevel ?? 0).int(item.itemExp ?? 0).int(item.vicious ?? 0).long(150842304000000000n);
     w.long(150842304000000000n).int(0);
   } else {
     w.short(item.quantity ?? 1).string(item.owner ?? '').short(item.flag ?? 0);
@@ -116,7 +136,7 @@ export function readItem(r, withPosition = true, equipSlotShort = false) {
   e.slots = r.ubyte(); e.level = r.ubyte();
   for (const k of ['str', 'dex', 'int', 'luk', 'hp', 'mp', 'watk', 'matk', 'wdef', 'mdef', 'acc', 'avoid', 'hands', 'speed', 'jump']) e[k] = r.short();
   e.owner = r.string(); e.flag = r.short();
-  if (e.cash) r.skip(10);
+  if (e.cash) { e.dye = r.int(); r.skip(6); }   // (Voyage: the Palette dye, then the six bytes a cash equip has left)
   else { r.ubyte(); e.itemLevel = r.ubyte(); e.itemExp = r.int(); e.vicious = r.int(); r.long(); }
   r.long(); r.int();
   return e;

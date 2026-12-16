@@ -121,4 +121,8 @@
         <sqlFile path="db/tables/029-craft-level.sql"/>
     </changeSet>
 
+    <changeSet id="30" author="voyage">
+        <sqlFile path="db/tables/030-equip-dye.sql"/>
+    </changeSet>
+
 </databaseChangeLog>

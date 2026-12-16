@@ -5155,6 +5155,23 @@ public class Character extends AbstractCharacterObject {
     private short stampSlot;
     private int stampItem;
 
+    // the Palette being used and what it can be used on, until its dialog ends (scripts/item/palette.js)
+    private int paletteItem;
+    private List<Equip> paletteTargets = new ArrayList<>();
+
+    public void setPalette(int itemId, List<Equip> targets) {
+        paletteItem = itemId;
+        paletteTargets = targets;
+    }
+
+    public int getPaletteItem() {
+        return paletteItem;
+    }
+
+    public List<Equip> getPaletteTargets() {
+        return paletteTargets;
+    }
+
     public void setStampPick(InventoryType type, short slot, int itemId) {
         stampType = type;
         stampSlot = slot;

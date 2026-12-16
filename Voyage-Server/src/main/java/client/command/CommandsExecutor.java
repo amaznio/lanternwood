@@ -108,6 +108,7 @@ import client.command.commands.gm3.GiveMesosCommand;
 import client.command.commands.gm3.GiveNxCommand;
 import client.command.commands.gm3.GiveRpCommand;
 import client.command.commands.gm3.GiveVpCommand;
+import client.command.commands.gm3.DyeCommand;
 import client.command.commands.gm3.HairCommand;
 import client.command.commands.gm3.HealMapCommand;
 import client.command.commands.gm3.HealPersonCommand;
@@ -482,6 +483,7 @@ public class CommandsExecutor {
         addCommand("npc", 3, NpcCommand.class);
         addCommand("face", 3, FaceCommand.class);
         addCommand("hair", 3, HairCommand.class);
+        addCommand("dye", 3, DyeCommand.class);
         addCommand("startquest", 3, QuestStartCommand.class);
         addCommand("completequest", 3, QuestCompleteCommand.class);
         addCommand("resetquest", 3, QuestResetCommand.class);

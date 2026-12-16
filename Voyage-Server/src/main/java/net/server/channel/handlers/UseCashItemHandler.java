@@ -136,6 +136,16 @@ public final class UseCashItemHandler extends AbstractPacketHandler {
             } else {
                 c.sendPacket(PacketCreator.enableActions());
             }
+        } else if (itemType == 578) { // Voyage: Palettes (Mystery, Cleanser; the Premium one comes later)
+            if (itemId == server.Palettes.PREMIUM) {
+                player.dropMessage(5, "The Premium Palette is not ready yet.");
+                c.sendPacket(PacketCreator.enableActions());
+            } else if (server.Palettes.isPalette(itemId)) {
+                player.setPalette(itemId, new ArrayList<>());
+                scripting.item.ItemScriptManager.getInstance().runItemScript(c, ii.new ScriptedItem(9010000, "palette", false));
+            } else {
+                c.sendPacket(PacketCreator.enableActions());
+            }
         } else if (itemType == 505) { // AP/SP reset
             if (!player.isAlive()) {
                 c.sendPacket(PacketCreator.enableActions());

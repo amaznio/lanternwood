@@ -104,6 +104,7 @@ export class GameCashItems {
       || (id === 5060000 ? this.useItemTagBare : null)
       || (id === 5680100 || (id >= 5680002 && id <= 5680011) ? this.useCashBare : null)   // the Gender Change Coupon (ours), an Outfit Set Coupon
       || (type === 553 ? this.useCashBare : null)
+      || (type === 578 ? this.useCashBare : null)   // a Palette (Voyage): the server asks which item in a dialog
       || (Math.floor(id / 1000) === 5281 ? this.useEffectCash : null);
     if (!run) return false;
     if (this.cashGate()) run.call(this, Number(slot), id);   // refused: "Other requests are in process", as the client says

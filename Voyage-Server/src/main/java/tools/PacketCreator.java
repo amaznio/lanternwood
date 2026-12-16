@@ -305,16 +305,26 @@ public class PacketCreator {
         Collection<Item> ii = ItemInformationProvider.getInstance().canWearEquipment(chr, equip.list());
         Map<Short, Integer> myEquip = new LinkedHashMap<>();
         Map<Short, Integer> maskedEquip = new LinkedHashMap<>();
+        Map<Short, Integer> dyes = new LinkedHashMap<>();   // Voyage: the Palette dye of what shows in each slot
         for (Item item : ii) {
             short pos = (byte) (item.getPosition() * -1);
+            int dye = item instanceof Equip e ? e.getDye() : 0;
             if (pos < 100 && myEquip.get(pos) == null) {
                 myEquip.put(pos, item.getItemId());
+                if (dye != 0) {
+                    dyes.put(pos, dye);
+                }
             } else if (pos > 100 && pos != 111) { // don't ask. o.o
                 pos -= 100;
                 if (myEquip.get(pos) != null) {
                     maskedEquip.put(pos, myEquip.get(pos));
                 }
                 myEquip.put(pos, item.getItemId());
+                if (dye != 0) {
+                    dyes.put(pos, dye);
+                } else {
+                    dyes.remove(pos);
+                }
             } else if (myEquip.get(pos) != null) {
                 maskedEquip.put(pos, item.getItemId());
             }
@@ -337,6 +347,15 @@ public class PacketCreator {
             } else {
                 p.writeInt(0);
             }
+        }
+        // Voyage: the dyes of the worn pieces (slot, packed dye), and of the cash weapon under slot 111
+        if (cWeapon instanceof Equip cw && cw.getDye() != 0) {
+            dyes.put((short) 111, cw.getDye());
+        }
+        p.writeByte(dyes.size());
+        for (Entry<Short, Integer> entry : dyes.entrySet()) {
+            p.writeByte(entry.getKey());
+            p.writeInt(entry.getValue());
         }
     }
 
@@ -474,8 +493,10 @@ public class PacketCreator {
         p.writeShort(equip.getFlag()); //Item Flags
 
         if (isCash) {
-            // a cash item has no level-up type, item level, item EXP or hammer count: zeros, as the client reads them
-            for (int i = 0; i < 10; i++) {
+            // a cash item has no level-up type, item level, item EXP or hammer count: the client reads 10 bytes; Voyage
+            // puts the Palette dye in the first four (0 = none) and leaves the rest zero
+            p.writeInt(equip.getDye());
+            for (int i = 0; i < 6; i++) {
                 p.writeByte(0);
             }
         } else {

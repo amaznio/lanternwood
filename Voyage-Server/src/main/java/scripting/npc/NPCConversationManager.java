@@ -174,6 +174,57 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
         return server.AuroraStamps.exchange(getClient(), getPlayer().getStampType(), getPlayer().getStampSlot(), getPlayer().getStampItem());
     }
 
+    // ---- Palettes (see server.Palettes and scripts/item/palette.js)
+    /** The palette being used (set when it was double-clicked). */
+    public int paletteItem() {
+        return getPlayer().getPaletteItem();
+    }
+
+    /** The Deco items the palette can be used on, as the lines of a menu (0 when there are none). */
+    public String paletteMenu() {
+        java.util.List<client.inventory.Equip> targets = server.Palettes.candidates(getPlayer(), getPlayer().getPaletteItem() == server.Palettes.CLEANSER);
+        getPlayer().setPalette(getPlayer().getPaletteItem(), targets);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < targets.size(); i++) {
+            client.inventory.Equip e = targets.get(i);
+            sb.append("#L").append(i).append("##v").append(e.getItemId()).append("# #t").append(e.getItemId()).append("#")
+                    .append(client.inventory.Dye.isDyed(e.getDye()) ? " (dyed)" : "").append(e.getPosition() < 0 ? " (worn)" : "").append("#l\r\n");
+        }
+        return sb.toString();
+    }
+
+    public int paletteTargetId(int index) {
+        java.util.List<client.inventory.Equip> t = getPlayer().getPaletteTargets();
+        return index >= 0 && index < t.size() ? t.get(index).getItemId() : 0;
+    }
+
+    /** Null on success, else what went wrong. */
+    public String paletteApply(int index) {
+        java.util.List<client.inventory.Equip> t = getPlayer().getPaletteTargets();
+        if (index < 0 || index >= t.size()) {
+            return "That item is no longer there.";
+        }
+        return server.Palettes.apply(getClient(), getPlayer().getPaletteItem(), t.get(index));
+    }
+
+    /** What the dye on that item is now, in words. */
+    public String paletteDescribe(int index) {
+        java.util.List<client.inventory.Equip> t = getPlayer().getPaletteTargets();
+        if (index < 0 || index >= t.size() || !client.inventory.Dye.isDyed(t.get(index).getDye())) {
+            return "its original colors";
+        }
+        int d = t.get(index).getDye();
+        return "hue " + client.inventory.Dye.hue(d) + ", saturation " + client.inventory.Dye.saturation(d) + "%, brightness " + client.inventory.Dye.brightness(d) + "%";
+    }
+
+    public String paletteRedeem(int couponId) {
+        return server.Palettes.redeemCoupon(getClient(), couponId);
+    }
+
+    public String paletteBuyCoupon(int couponId) {
+        return server.Palettes.buyCoupon(getClient(), couponId);
+    }
+
     public String stampBuyCrates(int n) {
         return server.AuroraStamps.buyCrates(getClient(), n);
     }

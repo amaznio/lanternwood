@@ -562,7 +562,8 @@ public class InventoryManipulator {
             return;
         }
         boolean itemChanged = false;
-        if (ii.isUntradeableOnEquip(source.getItemId())) {
+        // Voyage: a Mystery Fashion Crate prize is tradable until it is worn (Classic), and only then can a Palette dye it
+        if (ii.isUntradeableOnEquip(source.getItemId()) || (ii.isCash(source.getItemId()) && server.CashShop.CashItemFactory.isCrateReward(source.getItemId()))) {
             short flag = source.getFlag();      // thanks BHB for noticing flags missing after equipping these
             flag |= ItemConstants.UNTRADEABLE;
             source.setFlag(flag);

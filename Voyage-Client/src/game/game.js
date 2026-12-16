@@ -600,6 +600,9 @@ export function equippedIds(equipped) {
   }
   const ids = Object.values(bySlot);
   if (equipped[-111]) ids.push(equipped[-111].id);
+  // the Palette dyes of what is drawn (what a cash piece covers is not), by item id: CharacterLook reads them off the list
+  ids.dyes = {};
+  for (const it of Object.values(equipped)) if (it.dye && ids.includes(it.id)) ids.dyes[it.id] = it.dye;
   return ids;
 }
 

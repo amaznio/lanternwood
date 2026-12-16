@@ -1,6 +1,7 @@
 import { pad, isCanvas, frames } from '../data/assets.js';
 import { snapPx } from '../render/view.js';
 import { frameMaker } from './framemaker.js';
+import { dyedSlice } from '../items/dye.js';
 
 /**
  * Character avatar assembly (body + head + face + hair + equips).
@@ -66,7 +67,9 @@ export class CharacterLook {
   constructor(assets, { skin = 0, face = 20000, hair = 30030, equips = [], gender = null } = {}) {
     this.assets = assets; this.gender = gender;
     this.skin = skin; this.faceId = face; this.hairId = hair; this.equipIds = equips;
+    this.dyes = equips?.dyes || null;   // Palette dyes by item id (lookEquipIds / equippedIds attach them to their list)
     this.equips = [];
+    this.dyeOf = new Map();             // an equip's art (its node) -> its dye, for the ones dyed
   }
 
   async load() {
@@ -120,6 +123,12 @@ export class CharacterLook {
       if (k) { drawn[ci] = eq[ci][k]; this.weapon = eq[ci][k]; }
     }
     this.equips = drawn.filter(Boolean);
+    // the dye of each piece drawn: a cash weapon's art (drawn in the weapon's place) is dyed by the cash weapon's dye
+    this.dyeOf = new Map();
+    if (this.dyes) {
+      ids.forEach((id, i) => { if (drawn[i] && this.dyes[id]) this.dyeOf.set(drawn[i], this.dyes[id]); });
+      if (ci >= 0 && this.dyes[ids[ci]]) { const art = wi >= 0 ? drawn[wi] : drawn[ci]; if (art) this.dyeOf.set(art, this.dyes[ids[ci]]); }
+    }
     // what a rider doesn't show: the weapon (and a cash weapon over it) and the shield (body parts 10 and 11 on a mount)
     this.handNodes = new Set([drawn[wi], ci >= 0 ? drawn[ci] : null, eq[ids.findIndex((id) => Math.floor(id / 10000) === 109)]].filter(Boolean));
     // which of them are face / eye accessories (101 / 102): drawn by expression rather than by action
@@ -241,6 +250,7 @@ export class CharacterLook {
     if (ref) { action = ref.action; frame = ref.frame; bf = this.body[action][frame]; }
     const back = BACK_ACTIONS.has(action);
     const parts = [];
+    const partDye = new Map();   // part (canvas node) -> the Palette dye it is drawn in
     const add = (container, filter) => {
       if (!container) return;
       for (const [name, v] of Object.entries(container)) {
@@ -286,7 +296,10 @@ export class CharacterLook {
         node = ex?.[expr.frame] ?? (ex && Object.values(ex).some(isCanvas) ? ex : null);
         if (!this.exprReady(node)) { if (node) this.unready = true; node = eq.default; }
       }
+      const from = parts.length;
       add(node);
+      const dye = this.dyeOf.get(eq);
+      if (dye) for (let i = from; i < parts.length; i++) partDye.set(parts[i], dye);
     }
 
     // anchor placement
@@ -318,7 +331,10 @@ export class CharacterLook {
     const out = [];
     for (const [node, pos] of placed) {
       const o = node.origin || [0, 0];
-      out.push({ node, x: pos[0] - o[0], y: pos[1] - o[1], z: ZINDEX?.get(node.z) ?? 60 });
+      const part = { node, x: pos[0] - o[0], y: pos[1] - o[1], z: ZINDEX?.get(node.z) ?? 60 };
+      const dye = partDye.get(node);
+      if (dye) part.dye = dye;
+      out.push(part);
     }
     // zmap lists front-most first, so draw highest index first
     out.sort((a, b) => b.z - a.z);
@@ -406,6 +422,12 @@ export function mountCanvases(mount) {
   return out;
 }
 
+/** A part's image to draw: assets.slice's, recoloured when the part is dyed (src/items/dye.js). */
+function partSlice(assets, p) {
+  const s = assets.slice(p.node);
+  return p.dye && s ? dyedSlice(s, p.dye) : s;
+}
+
 /**
  * whole: snap to the canvas's pixel grid (crisp: whole game pixels at scale 1, finer above it); false lets slow drifts
  * like a ghost's circle move freely.
@@ -423,7 +445,7 @@ export function drawParts(ctx, assets, parts, x, y, facingRight, alpha = 1, whol
   if (sprite) ctx.drawImage(sprite.c, sprite.x, sprite.y);
   else {
     for (const p of parts) {
-      const s = assets.slice(p.node);   // (its own image, or its place in its file's sheet)
+      const s = partSlice(assets, p);   // (its own image, or its place in its file's sheet)
       if (s) ctx.drawImage(s.img, s.x, s.y, s.w, s.h, p.x, p.y, s.w, s.h);
     }
   }
@@ -526,6 +548,7 @@ export function holdFrame(ent, parts) {
  * piece's size isn't known, so it is made on the page.
  */
 function frameJob(parts, assets) {
+  if (parts.some((p) => p.dye)) return null;   // a dyed piece is recoloured here, not by the worker
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   const urls = [], index = new Map(), cuts = [];
   for (const p of parts) {
@@ -582,7 +605,7 @@ export function makeSprite(parts, assets, mode = '') {
   }
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, missing = false;
   for (const p of parts) {
-    const s = assets.slice(p.node);
+    const s = partSlice(assets, p);
     if (!s) { missing = true; continue; }
     x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x + s.w); y1 = Math.max(y1, p.y + s.h);
   }
@@ -594,7 +617,7 @@ export function makeSprite(parts, assets, mode = '') {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const o = c.getContext('2d');
-  for (const p of parts) { const s = assets.slice(p.node); o.drawImage(s.img, s.x, s.y, s.w, s.h, p.x - x0, p.y - y0, s.w, s.h); }
+  for (const p of parts) { const s = partSlice(assets, p); o.drawImage(s.img, s.x, s.y, s.w, s.h, p.x - x0, p.y - y0, s.w, s.h); }
   keepSprite(parts, { c, x: x0, y: y0, px: w * h }); madeHere++;
   if (mode === 'arrival') arriving += performance.now() - t0; else spent += performance.now() - t0;
   return 'made';
