@@ -49,7 +49,7 @@ export function SoldIn({ item, service }: { item: ItemDetail; service: ItemServi
   return (
     <ul>
       {item.shops.map((s, i) => (
-        <li key={`${s.npcId}-${i}`} className="flex items-baseline justify-between gap-4 border-b border-border py-2 last:border-0">
+        <li key={`${s.npcId}-${i}`} className="flex items-center justify-between gap-4 border-b border-border py-2 last:border-0">
           <span className="flex items-center gap-3">
             <PixelImage src={service.npcImageUrl(s.npcId)} className="size-10 flex-none" />
             <span className="font-bold">{s.npc}</span>

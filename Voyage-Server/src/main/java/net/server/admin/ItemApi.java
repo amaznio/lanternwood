@@ -312,11 +312,14 @@ final class ItemApi {
             if (root == null || id <= 0) {
                 continue;
             }
-            Path p = root.resolve(String.format("Npc/%07d.img/stand/0.png", id));
-            if (Files.isRegularFile(p) && Files.size(p) > 100) {
-                ex.getResponseHeaders().set("Cache-Control", "public, max-age=86400");
-                AdminServer.send(ex, 200, "image/png", Files.readAllBytes(p));
-                return;
+            // (the picture is a one-pixel stub in the NPC's own folder when its canvas is kept apart)
+            for (String path : new String[] {"Npc/_Canvas/%07d.img/stand/0.png", "Npc/%07d.img/stand/0.png"}) {
+                Path p = root.resolve(String.format(path, id));
+                if (Files.isRegularFile(p) && Files.size(p) > 100) {
+                    ex.getResponseHeaders().set("Cache-Control", "public, max-age=86400");
+                    AdminServer.send(ex, 200, "image/png", Files.readAllBytes(p));
+                    return;
+                }
             }
         }
         AdminServer.send(ex, 404, "text/plain; charset=utf-8", "No picture.".getBytes(StandardCharsets.UTF_8));
